@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henry design system, a case study</title>
+<meta name="claude:search" content="A case study about building a product design system for an AI deck-creation startup: foundations, eighteen documented components with variants and states, and how components were governed. Readers scroll through the approach, a component inventory and documentation screenshots. Off-white with indigo accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../index.html">John Kim</a>
+    <nav><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../John_Hyun_Kim_Resume.pdf" download>Résumé</a></nav>
+  </div>
+</header>
+
+<section class="cs-hero dark">
+  <div class="wrap">
+    <p class="kicker">Henry.AI · Design system</p>
+    <h1>Building Henry's design system</h1>
+    <p class="lede">Henry's product had grown screen by screen, with inconsistent buttons, inputs and toolbars. As Head of Design I set up a system the team could build from: shared foundations, documented components with every variant and state, and clear guidance on what to use and what not to.</p>
+    <div class="snap">
+      <div><b>Role</b>Head of Design</div>
+      <div><b>Scope</b>Foundations and 18 documented components</div>
+      <div><b>Starting point</b>Preline UI, fully customized</div>
+    </div>
+    <div class="hero-shot"><img src="../img/ds-buttons.webp" alt="Buttons documentation page showing primary, ghost and secondary variants across dark, success, blue, destructive and inverse colors"></div>
+  </div>
+</section>
+
+<style>
+.inv{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.inv .card ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.inv .card li{font-size:14px;padding:6px 12px;border-radius:8px;background:var(--deep-2)}
+</style>
+<section class="band">
+  <div class="wrap stack-gap">
+    <div class="split">
+      <div>
+        <p class="kicker">Approach</p>
+        <h2>Start from a proven kit, make it Henry's</h2>
+      </div>
+      <div>
+        <p style="color:var(--muted)">Rather than start from zero, I began with Preline UI's Figma kit and customized each component to Henry's needs. Every component got two pages: a reference page with all variants and states, and an examples page showing it in real product layouts.</p>
+      </div>
+    </div>
+    <div class="inv">
+      <div class="card"><div class="tag">Foundations</div><h3>The base layer</h3><ul><li>Colors</li><li>Typography</li><li>Shadows</li><li>Blur</li></ul></div>
+      <div class="card"><div class="tag">Actions and forms</div><h3>What people click and type</h3><ul><li>Buttons</li><li>Button group</li><li>Input</li><li>Switch</li><li>Radio card</li><li>Advanced select</li><li>Dropdowns</li></ul></div>
+      <div class="card"><div class="tag">Content and overlays</div><h3>How information is shown</h3><ul><li>Badges and tags</li><li>Lists</li><li>List groups</li><li>Breadcrumb</li><li>Brands and avatars</li><li>Illustrations</li><li>Modal</li><li>Tooltips</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gov{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.gov small{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:99px;margin-bottom:10px}
+.g1{background:#e3f3e8;color:#1f5135}.g2{background:#fbefd0;color:#6a4a07}.g3{background:#fbe3df;color:#7a2a1f}
+.docs{display:grid;gap:20px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.docs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sage">
+  <div class="wrap stack-gap">
+    <div style="max-width:760px">
+      <p class="kicker">Governance</p>
+      <h2>Saying no is part of the system</h2>
+      <p class="lede">A kit offers far more than a product needs. Each example was labelled so engineers knew exactly what to build, and the button "soft" style was explicitly marked not to implement.</p>
+    </div>
+    <div class="gov">
+      <div class="card"><small class="g1">To implement</small><h3>Ready to build</h3><p>Patterns approved for the product now, with every state specified.</p></div>
+      <div class="card"><small class="g2">Potential</small><h3>Considered, not yet needed</h3><p>Kept on file for later so nobody reinvents them.</p></div>
+      <div class="card"><small class="g3">Do not implement</small><h3>Deliberately left out</h3><p>Variants that would add choice without adding value.</p></div>
+    </div>
+    <div class="docs">
+      <figure class="shot"><img src="../img/ds-typography.webp" alt="Typography reference sheet with heading, label, body, button, input and badge text styles in Inter"><figcaption><h3>Typography reference</h3><p>Composed text styles for headings, labels, body, buttons, inputs and badges, all in Inter.</p></figcaption></figure>
+      <figure class="shot"><img src="../img/ds-input.webp" alt="Input component documentation with labels, badges and feedback messages in three sizes"><figcaption><h3>Inputs in three sizes</h3><p>Every input documented with label, helper text, inline badges and states.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.gal{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin-top:28px}
+.gi{all:unset;box-sizing:border-box;cursor:zoom-in;display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gi:hover{transform:translateY(-2px);box-shadow:0 12px 30px -16px rgb(0 0 0/.35)}
+.gi:focus-visible{outline:3px solid var(--accent-ink);outline-offset:3px}
+.gi .th{aspect-ratio:4/3;background:var(--deep-2);overflow:hidden;padding:12px}
+.gi img{width:100%;height:100%;object-fit:contain;object-position:center top;border-radius:6px}
+.gi .nm{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;font-weight:600;font-size:15px}
+.gi .nm span{font-weight:500;color:var(--muted);font-size:13px}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);max-height:92vh;width:100%}
+dialog.lb::backdrop{background:rgb(15 15 20/.8)}
+.lb .box{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;max-height:92vh}
+.lb .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);font-weight:600}
+.lb .bar div{display:flex;gap:6px}
+.lb button{min-width:44px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer}
+.lb .img{overflow:auto}
+.lb .img img{width:100%;height:auto}
+</style>
+<section class="band dark" id="components">
+  <div class="wrap">
+    <p class="kicker">Component gallery</p>
+    <h2>The components, up close</h2>
+    <p class="lede">Select any component to see its full documentation page.</p>
+    <div class="gal" id="gal"></div>
+  </div>
+  <dialog class="lb" id="lb" aria-label="Component preview">
+    <div class="box">
+      <div class="bar"><span id="lbt"></span><div><button type="button" id="lbp" aria-label="Previous component">←</button><button type="button" id="lbn" aria-label="Next component">→</button><button type="button" id="lbc" aria-label="Close preview">✕</button></div></div>
+      <div class="img"><img id="lbi" alt=""></div>
+    </div>
+  </dialog>
+</section>
+
+<footer class="foot">
+  <div class="wrap next">
+    <a href="henry-editor-revamp.html">← Editor revamp</a>
+    <a href="henry-brand.html">Next: Henry brand →</a>
+  </div>
+</footer>
+
+<script>
+{
+  const items=[
+    ['Buttons','Actions','ds-buttons'],['Typography','Foundations','ds-typography'],['Input','Forms','ds-input'],
+    ['List group','Content','ds-list-group'],['Radio cards','Forms','ds-radio-cards'],['Modal','Overlays','ds-modal'],
+    ['Tooltips','Overlays','ds-tooltips'],['Illustrations','Resources','ds-illustrations']
+  ];
+  const gal=document.getElementById('gal'),lb=document.getElementById('lb'),img=document.getElementById('lbi'),t=document.getElementById('lbt');
+  gal.innerHTML=items.map(([n,c,f],i)=>`<button class="gi" type="button" data-i="${i}" aria-label="Open ${n}"><div class="th"><img src="../img/${f}.webp" alt="" loading="lazy"></div><div class="nm">${n}<span>${c}</span></div></button>`).join('');
+  let cur=0;
+  const show=i=>{cur=(i+items.length)%items.length;const [n,,f]=items[cur];img.src=`../img/${f}.webp`;img.alt=`${n} component documentation`;t.textContent=n;};
+  gal.addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;show(+b.dataset.i);lb.showModal();});
+  document.getElementById('lbc').onclick=()=>lb.close();
+  document.getElementById('lbp').onclick=()=>show(cur-1);
+  document.getElementById('lbn').onclick=()=>show(cur+1);
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+}
+</script>
+</body>
+</html>

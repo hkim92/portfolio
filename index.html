@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Kim, product designer</title>
+<meta name="claude:search" content="A product designer's portfolio home page listing recent case studies in healthcare operations software, a design system and a brand identity. Visitors scan a short intro and open case studies from a grid of work cards. Deep green and warm off-white with lime accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="index.html">John Kim</a>
+    <nav><a href="#work">Work</a><a href="#about">About</a><a href="https://johnhyunkim.com/"><span class="hide-sm">Previous portfolio</span><span class="show-sm">Portfolio</span> ↗</a><a href="John_Hyun_Kim_Resume.pdf" download>Résumé</a></nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:clamp(64px,10vw,128px) 0 clamp(48px,7vw,88px)}
+.hero h1{max-width:15ch}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:32px;font-size:15px;color:var(--muted)}
+.hero .meta b{color:var(--ink);font-weight:600}
+</style>
+<section class="hero dark">
+  <div class="wrap">
+    <p class="kicker">Senior product designer · New York</p>
+    <h1>I make complex products feel simple.</h1>
+    <p class="lede">Senior product designer with 8+ years across healthcare, real estate and AI. I take products from a tangled problem to a shipped, measurable result, and I prototype in code so ideas reach real users faster.</p>
+    <div class="meta">
+      <span><b>Now</b> Senior Product Designer, Camber Health</span>
+      <span><b>Before</b> Head of Design, Henry.AI</span>
+      <span><a href="https://johnhyunkim.com/" style="color:var(--accent);font-weight:600">Earlier work and deeper case studies ↗</a></span>
+    </div>
+  </div>
+</section>
+
+<style>
+.work{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:40px}
+.piece{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+a.piece:hover{transform:translateY(-3px);box-shadow:0 14px 34px -18px rgb(0 0 0/.35)}
+.piece .art{aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;padding:20px}
+.piece .art img{border-radius:8px;box-shadow:0 10px 30px -12px rgb(0 0 0/.4);width:100%}
+.piece .txt{padding:20px 22px 24px}
+.piece .txt p{color:var(--muted);font-size:15.5px;margin-top:8px}
+.piece .who{font-size:13px;font-weight:600;color:var(--accent-ink);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.soon{font-weight:500;color:var(--muted)}
+.wide{grid-column:1/-1}
+@media(min-width:900px){.wide{display:grid;grid-template-columns:1.4fr 1fr;align-items:center}.wide .art{aspect-ratio:auto;height:100%}}
+.a-green{background:var(--sage)}
+.a-sage{background:var(--sage);color:var(--ink)}
+.a-henry{background:#e9ebf0;color:#1c1d22}
+.a-brand{background:#efe8dc;color:#3b1f14}
+.principles{font:700 clamp(20px,2.4vw,26px)/1.25 "Inter Tight",sans-serif;letter-spacing:-.01em;text-align:left;width:100%}
+.principles span{display:block;opacity:.35}
+.principles span:first-child{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips i{font-style:normal;font-size:13px;font-weight:600;padding:7px 12px;border-radius:7px;background:#2f6bf0;color:#fff}
+.chips i:nth-child(2){background:#22c55e}.chips i:nth-child(3){background:#ef4444}.chips i:nth-child(4){background:#fff;color:#1c1d22;box-shadow:inset 0 0 0 1px #cfd2da}.chips i:nth-child(5){background:#3a3b42}
+.wordmark{font:600 clamp(40px,6vw,64px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.pa{display:flex;align-items:center;gap:14px;width:100%;color:#4338ca;font-size:24px}
+.pa-doc{flex:.7;background:#fff;box-shadow:0 10px 30px -16px rgb(0 0 0/.35);border-radius:8px;padding:12px;aspect-ratio:3/4}
+.pa-doc i{display:block;height:5px;border-radius:3px;background:#d6d2c6;margin-bottom:7px}.pa-doc i.hl{background:#c7c3ff}
+.pa-sum{flex:1.3;background:#fff;box-shadow:0 10px 30px -16px rgb(0 0 0/.35);color:#17171c;border-radius:10px;padding:14px;font-size:13px}
+.pa-sum b{display:block;margin-bottom:6px}.pa-sum em{display:block;font-style:normal;color:#5b5b66;padding:5px 0;border-top:1px solid #ecebe4}
+.swatches{display:flex;gap:6px;margin-top:14px;justify-content:center}
+.swatches i{width:28px;height:28px;border-radius:6px}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <p class="kicker">Selected work</p>
+    <h2>Recent projects</h2>
+
+    <div class="work">
+      <a class="piece wide" href="work/supervision-reporting.html">
+        <div class="art a-green"><img src="img/staff-report.webp" alt="RBT Supervision report showing a compliance bar and a staff table with status labels"></div>
+        <div class="txt">
+          <div class="who"><span>Camber · Reporting</span></div>
+          <h3>Making supervision data actionable</h3>
+          <p>A report that shows ABA clinics who needs supervision before month-end, and shows the math behind every percentage so they can trust it.</p>
+        </div>
+      </a>
+
+      <a class="piece" href="work/camber-billing-rules.html">
+        <div class="art a-sage"><img src="img/billing-fee-schedules.webp" alt="Fee Schedules page with payers listed on the left and a combined table of fee schedules and modifiers grouped by service code"></div>
+        <div class="txt">
+          <div class="who"><span>Camber · Billing</span></div>
+          <h3>Billing Rules V2</h3>
+          <p>Combining fee schedules and billing modifiers into one flow with guardrails, cutting claim submission errors for ABA clinics by 90%.</p>
+        </div>
+      </a>
+
+      <a class="piece" href="work/camber-design-principles.html">
+        <div class="art a-sage">
+          <div class="principles"><span>Clarity over cleverness</span><span>Accessible and purposeful</span><span>Neutral and trustworthy</span></div>
+        </div>
+        <div class="txt">
+          <div class="who"><span>Camber · Design principles</span></div>
+          <h3>Five principles for a platform people trust</h3>
+          <p>The decision rules I wrote for Camber's product team, each with the trade-off it commits us to.</p>
+        </div>
+      </a>
+
+      <a class="piece" href="work/henry-creation-flow.html">
+        <div class="art a-brand"><img src="img/henry-cf-narrative.webp" alt="Narrative step of Henry's deck creation flow"></div>
+        <div class="txt">
+          <div class="who"><span>Henry.AI · Creation flow</span></div>
+          <h3>Creation flow: let AI fill in the blanks</h3>
+          <p>Rebuilt deck creation in four weeks so AI drafts the narrative and summary, and users only check what matters.</p>
+        </div>
+      </a>
+
+      <a class="piece" href="work/henry-editor-revamp.html">
+        <div class="art a-henry"><img src="img/henry-ed-after.webp" alt="Redesigned Henry deck editor"></div>
+        <div class="txt">
+          <div class="who"><span>Henry.AI · Editor</span></div>
+          <h3>Editor revamp: from consistent to intuitive</h3>
+          <p>Fifteen component toolbars and three styling layers consolidated into one toolbar and Brand Kits, in two weeks.</p>
+        </div>
+      </a>
+
+      <a class="piece" href="work/henry-design-system.html">
+        <div class="art a-henry"><div class="chips"><i>Primary</i><i>Success</i><i>Destructive</i><i>Secondary</i><i>Dark</i></div></div>
+        <div class="txt">
+          <div class="who"><span>Henry.AI · Design system</span></div>
+          <h3>Building Henry's design system</h3>
+          <p>Components, variants and states documented from the ground up as Head of Design.</p>
+        </div>
+      </a>
+
+      <a class="piece" href="work/henry-brand.html">
+        <div class="art a-brand"><div><div class="wordmark">Henry</div><div class="swatches"><i style="background:#6b2a17"></i><i style="background:#a0583c"></i><i style="background:#d9b3a3"></i><i style="background:#1c1d22"></i></div></div></div>
+        <div class="txt">
+          <div class="who"><span>Henry.AI · Brand</span></div>
+          <h3>Henry brand identity</h3>
+          <p>A brand book covering story, voice, logo, color, type, icons and art direction.</p>
+        </div>
+      </a>
+
+      <a class="piece wide" href="work/prophia-abstract.html">
+        <div class="art a-green"><div class="pa"><div class="pa-doc"><i></i><i></i><i class="hl"></i><i></i><i></i><i class="hl"></i><i></i></div><span>→</span><div class="pa-sum"><b>Abstract summary</b><em>Base rent schedule</em><em>Renewal options</em><em>+ 38 more terms</em></div></div></div>
+        <div class="txt">
+          <div class="who"><span>Prophia · 0 to 1</span></div>
+          <h3>Prophia Abstract: leases summarized in minutes</h3>
+          <p>A self-serve AI tool I designed solo from zero to launch. 5,000+ documents abstracted in its first month.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;gap:48px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.stats b{display:block;font:700 clamp(32px,4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--accent-ink)}
+.stats span{font-size:14.5px;color:var(--muted)}
+.jobs{list-style:none;margin:0;padding:0}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.jobs li:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.jobs b{font-weight:600}
+.jobs time{font-size:14px;color:var(--muted);white-space:nowrap}
+.jobs p{grid-column:1/-1;font-size:15px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:12px 20px;min-height:44px;border-radius:10px;background:var(--deep);color:#eef3ee;text-decoration:none;font-weight:600;font-size:15px}
+.tools{font-size:14.5px;color:var(--muted);margin-top:24px}
+</style>
+<section class="band sage" id="about">
+  <div class="wrap about">
+    <div>
+      <p class="kicker">About</p>
+      <h2>Calm interfaces for complicated work</h2>
+      <p class="lede">I've worked as a sole designer and as Head of Design, owning work from discovery and PRDs through shipped, measurable results. I build design systems, run my own research, and prototype in code with Claude Code and Cursor so engineering handoff is cleaner. I came to design from economics and finance, and I still like the parts of a product most people avoid: the rules, the edge cases, the numbers someone gets audited on.</p>
+      <div class="stats">
+        <div><b>$1M+</b><span>ARR driven within 3 months at Camber</span></div>
+        <div><b>90%</b><span>fewer claim submission errors for ABA clinics</span></div>
+        <div><b>20%</b><span>lift in engagement from Prophia's portfolio dashboards</span></div>
+        <div><b>5,000+</b><span>documents extracted in Prophia Abstract's first month</span></div>
+      </div>
+      <a class="btn" href="John_Hyun_Kim_Resume.pdf" download>Download résumé (PDF)</a>
+    </div>
+    <div>
+      <ul class="jobs">
+        <li><b>Camber Health · Senior Product Designer</b><time>2026 – now</time><p>End-to-end design for ABA billing and reporting; design system across Figma and Storybook; shipping in code.</p></li>
+        <li><b>Henry.AI · Head of Design</b><time>2025</time><p>Redesigned the core deck-creation flow, unified the editor, started a design-partner program and led the design team.</p></li>
+        <li><b>Prophia · Senior Product Designer</b><time>2022 – 2025</time><p>Sole designer for three years: portfolio dashboards, a GPT-4 assistant, and Prophia Abstract from 0 to 1.</p></li>
+        <li><b>Appian · UX Designer II</b><time>2021 – 2022</time><p>Turned SQL-based functions into guided, drag-and-drop experiences.</p></li>
+        <li><b>Cvent · Product Designer</b><time>2021</time><p>Reporting and virtual conference experiences for large B2B and B2C platforms.</p></li>
+      </ul>
+      <p class="tools"><b style="color:var(--ink)">Tools</b> Figma, Figma Make, Claude Code, Cursor, Framer, Storybook, Dovetail, PostHog, Linear · <b style="color:var(--ink)">Education</b> BA Economics, University of Maryland; UX Design, General Assembly</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <span>John Kim · Senior product designer</span>
+    <span><a href="mailto:johnkim92@gmail.com">johnkim92@gmail.com</a> · <a href="https://www.linkedin.com/in/jhk92">LinkedIn</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

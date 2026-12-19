@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camber design principles</title>
+<meta name="claude:search" content="Five design principles written for a healthcare operations software team, each paired with the trade-off it commits the team to. Readers scroll a numbered list of principles and tensions in a calm, typographic layout. Off-white with indigo accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../index.html">John Kim</a>
+    <nav><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../John_Hyun_Kim_Resume.pdf" download>Résumé</a></nav>
+  </div>
+</header>
+
+<section class="cs-hero pad dark">
+  <div class="wrap">
+    <p class="kicker">Camber Health · Design principles</p>
+    <h1>Five principles for a platform people trust</h1>
+    <p class="lede">Camber's users manage clinical care, billing and payroll. I wrote these principles so the team could make design calls quickly and consistently. Each one names the trade-off it commits us to, because a principle that never costs anything doesn't help anyone decide.</p>
+  </div>
+</section>
+
+<style>
+.pr{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.pr li{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+@media(max-width:860px){.pr li{grid-template-columns:minmax(0,1fr);gap:12px}}
+.pr .n{font:700 44px/1 "Inter Tight",sans-serif;color:var(--accent-ink);letter-spacing:-.03em}
+.pr h2{font-size:clamp(24px,2.6vw,30px)}
+.pr p{color:var(--muted);margin-top:10px}
+.pr .t{background:var(--deep-2);border-radius:12px;padding:16px 18px;font-size:15.5px;align-self:start}
+.pr .t b{display:block;font-size:13px;color:var(--accent-ink);margin-bottom:4px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <ol class="pr">
+      <li><div class="n">1</div><div><h2>Clarity over cleverness</h2><p>Every element should communicate its purpose instantly. Choose the obvious solution over the elegant one: people in clinical and operational work don't have time to decode an interface.</p></div><div class="t"><b>The trade-off</b>We give up visual sophistication if it makes the interface harder to read or act on.</div></li>
+      <li><div class="n">2</div><div><h2>Accessible and purposeful</h2><p>Accessibility is the baseline, not a polish pass. Color, contrast, spacing and hierarchy each have to earn their place by helping someone do their job.</p></div><div class="t"><b>The trade-off</b>We choose the less striking option when the striking one fails accessibility or adds cognitive load.</div></li>
+      <li><div class="n">3</div><div><h2>Neutral and trustworthy</h2><p>The platform should feel calm, professional and predictable, never playful or trendy. People managing care, billing and payroll need to trust what they see, and consistency and restraint build that trust.</p></div><div class="t"><b>The trade-off</b>We skip visual trends and personality when they undermine the sense of reliability.</div></li>
+      <li><div class="n">4</div><div><h2>Reuse before you rebuild</h2><p>Before creating a component, look for how the platform already solves the problem. Extend what exists, and build new only when the use case truly can't be served, because every new component is something the whole team maintains.</p></div><div class="t"><b>The trade-off</b>We accept a slightly imperfect existing component over a perfect one that fragments the system.</div></li>
+      <li><div class="n">5</div><div><h2>Simple foundations, progressive complexity</h2><p>Build the most constrained, composable version first and add complexity only when a real use case demands it. Show what the current task needs; keep advanced options available but out of the way.</p></div><div class="t"><b>The trade-off</b>We ship simpler sooner and hide capability to reduce noise, even if it costs a power user an extra step.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band sage">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">In practice</p>
+      <h2>Where they show up in the work</h2>
+    </div>
+    <div class="stack-gap">
+      <div class="card"><div class="tag">Supervision reporting</div><h3>Clarity and trust</h3><p>Every percentage shows its math, and projections are never shown as progress. <a href="supervision-reporting.html">See the case study</a></p></div>
+      <div class="card"><div class="tag">Billing Rules V2</div><h3>Simple foundations</h3><p>Plain-language rate summaries up front, with the full settings one click away. <a href="camber-billing-rules.html">See the case study</a></p></div>
+      <div class="card"><div class="tag">Supervision reporting</div><h3>Reuse before rebuild</h3><p>The report is built on the table component Camber already used elsewhere in the product.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap next">
+    <a href="camber-billing-rules.html">← Billing Rules V2</a>
+    <a href="henry-creation-flow.html">Next: Henry creation flow →</a>
+  </div>
+</footer>
+
+</body>
+</html>

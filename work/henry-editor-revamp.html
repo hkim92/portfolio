@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henry editor revamp, a case study</title>
+<meta name="claude:search" content="A product design case study about consolidating the toolbars and styling controls of a slide deck editor into consistent, familiar patterns. Readers compare before and after editor screens, the pain points, research, design changes and usability test results. Deep green and off-white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../index.html">John Kim</a>
+    <nav><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../John_Hyun_Kim_Resume.pdf" download>Résumé</a></nav>
+  </div>
+</header>
+
+<style>
+.cs-hero{padding:clamp(56px,8vw,104px) 0 0;overflow:hidden}
+.snap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:16px 28px;margin-top:32px;font-size:15px;color:var(--muted);max-width:760px}
+.snap b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.hero-shot{margin-top:48px;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -6px 40px -18px rgb(0 0 0/.35);border:1px solid var(--line);max-width:1040px}
+.hero-shot img{width:100%}
+</style>
+<section class="cs-hero dark">
+  <div class="wrap">
+    <p class="kicker">Henry.AI · Product design case study</p>
+    <h1>Editor revamp: from consistent to intuitive</h1>
+    <p class="lede">Henry's deck editor works like Canva or PowerPoint, but it had grown disjointed. Every component had its own controls, and users couldn't find tools where they expected them. I simplified and consolidated the editor around a few consistent patterns.</p>
+    <div class="snap">
+      <div><b>Role</b>Product owner and product designer</div>
+      <div><b>Team</b>Engineering</div>
+      <div><b>Timeline</b>2 weeks, design to production</div>
+    </div>
+    <div class="hero-shot"><span class="vtag v-final">Shipped editor</span><img src="../img/henry-ed-final.webp" alt="Redesigned Henry deck editor with slide thumbnails on the left, a section cover slide, and a top bar with Brand Kit, Upload and Download"></div>
+  </div>
+</section>
+
+<style>
+.pain{display:grid;gap:40px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.pain{grid-template-columns:minmax(0,1fr)}}
+.big{font:700 clamp(56px,8vw,88px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--accent-ink)}
+.layers{display:grid;gap:8px;margin-top:20px}
+.layers div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:15.5px;display:flex;justify-content:space-between;gap:12px}
+.layers span{color:var(--muted);font-size:14px}
+blockquote{margin:28px 0 0;font:600 clamp(20px,2.2vw,26px)/1.35 "Inter Tight",sans-serif;letter-spacing:-.01em;border-left:4px solid var(--accent-ink);padding-left:18px}
+.bul{margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:15.5px}
+.bul li+li{margin-top:7px}
+.comp{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.comp span{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+</style>
+<section class="band">
+  <div class="wrap stack-gap">
+    <div class="pain">
+      <div>
+        <p class="kicker">The problem</p>
+        <div class="big">15</div>
+        <h2 style="margin-top:10px">Fifteen components, fifteen different toolbars</h2>
+        <blockquote>No one knew where anything was, and nothing was where users expected it to be.</blockquote>
+      </div>
+      <div>
+        <p style="color:var(--muted)">On top of a unique toolbar per component, styling lived in three separate places:</p>
+        <div class="layers">
+          <div>Component spacing and styling<span>per element</span></div>
+          <div>Slide structure styling<span>per slide</span></div>
+          <div>Global styling<span>whole deck</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pain">
+      <div class="card">
+        <div class="tag">Research</div>
+        <h3>Where users struggled</h3>
+        <ul class="bul">
+          <li>Watched LogRocket sessions of customers editing their decks</li>
+          <li>Summarized customer emails: questions, comments and complaints about the editor</li>
+          <li>Mapped what analysts, brokers and our implementation team each needed to edit</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="tag">Familiar patterns</div>
+        <h3>How other editors organize tools</h3>
+        <p>Users already know these products, so the new editor borrows their layouts and iconography.</p>
+        <div class="comp"><span>Canva</span><span>Chronicle</span><span>PowerPoint</span><span>Keynote</span><span>Figma Slides</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ba{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:860px){.ba{grid-template-columns:minmax(0,1fr)}}
+.ba figcaption b{font-size:13px;font-weight:600;display:inline-block;padding:3px 9px;border-radius:99px}
+.ba .b4{background:#fbe3df;color:#7a2a1f}.ba .af{background:#e3f3e8;color:#1f5135}
+.changes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+</style>
+<section class="band sage">
+  <div class="wrap stack-gap">
+    <div style="max-width:760px">
+      <p class="kicker">The redesign</p>
+      <h2>One place for each kind of change</h2>
+    </div>
+    <div class="ba">
+      <figure class="shot"><span class="vtag v-before">Before · previous editor</span><img src="../img/henry-ed-before.webp" alt="Previous editor with a left panel of colors, fonts, theme and a slide list beside the slide canvas"><figcaption><h3>Previous editor</h3><p>Global colors, fonts and themes sat in a left panel, separate from each component's own toolbar and settings.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-final">After · redesign</span><img src="../img/henry-ed-after.webp" alt="Redesigned editor with slide thumbnails on the left, the slide canvas, and a compact right-side toolbar"><figcaption><h3>Redesigned editor</h3><p>Thumbnails on the left, global styling moved into Brand Kit, and a single right-side toolbar for slide-level actions.</p></figcaption></figure>
+    </div>
+    <div class="changes">
+      <div class="card"><div class="tag">Toolbars</div><h3>Always in the same spot</h3><p>One toolbar fixed at the top of the page, with a component-specific set of tools appearing there when you select something.</p></div>
+      <div class="card"><div class="tag">Brand Kits</div><h3>Global styling in one place</h3><p>Colors, type, logos, slide covers and image assets became a Brand Kit that sets deck defaults, overridable on any slide.</p></div>
+      <div class="card"><div class="tag">Right toolbar</div><h3>Slide actions, not a settings panel</h3><p>Add component, change layout, manage images and AI clean-up replaced the old right panel.</p></div>
+      <div class="card"><div class="tag">Details</div><h3>Shorter and more familiar</h3><p>Icons consistent with PowerPoint and Canva, shorter button labels, and thumbnail or list views of the deck.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap stack-gap">
+    <div style="max-width:760px">
+      <p class="kicker">Toolbars, before and after</p>
+      <h2>From a toolbar per component to one pattern</h2>
+      <p class="lede">The biggest source of confusion was the toolbars themselves, so they got their own round of iteration.</p>
+    </div>
+    <div class="prog">
+      <div class="ver">
+        <div class="pic"><img src="../img/henry-ed-old-toolbar.webp" alt="Previous floating table toolbar with labelled groups for font, colors, alignment, format, borders, wrap and replace"></div>
+        <div><span class="vl v-before">Before · floating toolbar</span><h3>A different toolbar for each component</h3><p>Each component had its own floating toolbar with its own layout, labels and position.</p><div class="why"><b>Why it changed</b>With fifteen components, users met fifteen layouts, and the same tool lived in a different place each time.</div></div>
+      </div>
+      <div class="ver flip">
+        <div class="pic"><img src="../img/henry-ed-old-panel.webp" alt="Previous right-hand settings panel with background color, opacity, width mode and padding"></div>
+        <div><span class="vl v-before">Before · settings panel</span><h3>Styling split into a side panel</h3><p>More styling lived in a separate right-hand panel, on top of the toolbars and global settings.</p><div class="why"><b>Why it changed</b>Styling now lived in three places. Testers said they were tired of hunting between them.</div></div>
+      </div>
+      <div class="ver">
+        <div class="pic"><img src="../img/henry-ed-toolbars-new.webp" alt="New consistent toolbar family for rich text, tables, key points, brokers, facts, tombstones and photo grids"></div>
+        <div><span class="vl v-final">After · one toolbar family</span><h3>Same order, same icons, same place</h3><p>Every component toolbar now follows one pattern: name first, then add, then styling, then layout, pinned to the top of the page.</p><div class="why"><b>Result</b>This is what shipped. All four design partners responded well to the familiar icons and the fixed position.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.results{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:32px}
+.results div{background:var(--deep-2);border-radius:14px;padding:22px}
+.results b{display:block;font:700 clamp(36px,4.6vw,52px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--accent)}
+.results span{display:block;margin-top:10px;color:var(--muted);font-size:15px}
+</style>
+<section class="band dark">
+  <div class="wrap">
+    <p class="kicker">Validation</p>
+    <h2>Tested with 4 design partners</h2>
+    <p class="lede">Moderated sessions checked whether users could find tools in their new locations, and how much styling control Brand Kits needed to be useful.</p>
+    <div class="results">
+      <div><b>100%</b><span>understood the move to consolidated global styling, and preferred working from slide thumbnails</span></div>
+      <div><b>4 of 4</b><span>responded well to the consistent, familiar iconography</span></div>
+      <div><b>1 spot</b><span>for the toolbar, which testers welcomed after styling had lived in three places</span></div>
+    </div>
+    <p class="note" style="margin-top:24px;color:var(--muted);font-size:15px">Thumbnails also helped far more than list view for skimming a deck.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <a href="henry-creation-flow.html" style="text-decoration:none;font-weight:600">← Creation flow</a>
+    <a href="henry-design-system.html" style="text-decoration:none;font-weight:600">Next: Design system →</a>
+  </div>
+</footer>
+
+</body>
+</html>

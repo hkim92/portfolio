@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervision reporting, a Camber case study</title>
+<meta name="claude:search" content="A product design case study about a supervision reporting feature for ABA therapy clinics: research, scope decisions, design exploration and the final report. Readers scroll through sections with screen mockups and can click staff rows in a working demo to see how each supervision percentage is calculated. Deep green, sage and off-white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../index.html">John Kim</a>
+    <nav><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../John_Hyun_Kim_Resume.pdf" download>Résumé</a></nav>
+  </div>
+</header>
+
+<style>
+.cs-hero{padding:clamp(56px,8vw,104px) 0}
+.cs-hero .wrap{display:grid;gap:40px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.cs-hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.flow{background:var(--deep-2);border-radius:16px;padding:26px}
+.flow ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:18px}
+.flow li b{display:block;font-size:17px}
+.flow li span{color:var(--muted);font-size:15px}
+.flow li b::before{content:attr(data-n);color:var(--accent);margin-right:10px}
+.snap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px 28px;margin-top:36px;font-size:15px;color:var(--muted)}
+.snap b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:#f2e9cc;color:#5b4a12;margin-left:6px;vertical-align:middle}
+</style>
+<section class="cs-hero dark">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Camber · Product design case study</p>
+      <h1>Making supervision data actionable</h1>
+      <p class="lede">Clinics already had the data in Camber. What they didn't have was a fast way to see who needed supervision, understand why, and act before month-end, so each clinic rebuilt it in its own spreadsheet.</p>
+      <div class="snap">
+        <div><b>Role</b>Sole product designer</div>
+        <div><b>Team</b>Engineering, CX and Sales</div>
+        <div><b>Timeline</b>1 month</div>
+        <div><b>Area</b>EHR × revenue cycle</div>
+      </div>
+    </div>
+    <aside class="flow">
+      <p class="kicker" style="margin:0">The reporting workflow</p>
+      <ol>
+        <li><b data-n="1">Spot a gap</b><span>See who needs attention this month.</span></li>
+        <li><b data-n="2">Check what counts</b><span>Confirmed hours kept apart from scheduled coverage.</span></li>
+        <li><b data-n="3">Verify the total</b><span>Open the sessions behind any number.</span></li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<style>
+.sec-head{max-width:760px;margin-bottom:36px}
+.users{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
+.users div{background:var(--card);padding:18px 20px}
+.users b{display:block;font-size:16px}
+.users span{color:var(--muted);font-size:15px}
+</style>
+<section class="band" id="context">
+  <div class="wrap stack-gap">
+    <div class="sec-head">
+      <p class="kicker">Context and research</p>
+      <h2>The data existed. The answer didn't.</h2>
+      <p class="lede">Clinics were exporting CSVs and keeping their own Excel trackers to answer a routine question: who needs more supervision this month? Every clinic tracked it a little differently, and the work had to be redone before every audit.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="tag">Timing</div><h3>Act before month-end</h3><p>Supervisors and admins need to see a gap early enough to schedule more supervision, not just record a miss after the month closes.</p></div>
+      <div class="card"><div class="tag">Trust</div><h3>Make the math visible</h3><p>A percentage only helps if people can check it. Clinics wanted to reconcile every number against the sessions behind it.</p></div>
+      <div class="card"><div class="tag">Audit</div><h3>Export that's ready to hand over</h3><p>Regulators can ask for supervision records at any time. The export had to break hours down by service code without hours of cleanup.</p></div>
+    </div>
+    <div>
+      <h3>Who the report is for</h3>
+      <div class="users">
+        <div><b>Clinic leadership</b><span>Weekly and monthly oversight; find outliers without building a spreadsheet.</span></div>
+        <div><b>Schedulers</b><span>Close monthly gaps by booking supervision toward the minimum.</span></div>
+        <div><b>BCBAs</b><span>Track their own supervision so they hit the threshold and get credit for it.</span></div>
+        <div><b>Camber support</b><span>Look up the same view to troubleshoot a clinic's numbers.</span></div>
+      </div>
+    </div>
+    <style>
+    .clinics{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:16px}
+    .clinics ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+    .clinics li+li{margin-top:6px}
+    .clinics .need{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+    .clinics .need b{color:var(--accent-ink)}
+    .fine{font-size:13px;color:var(--muted);margin-top:10px}
+    </style>
+    <div>
+      <h3>What three clinic groups showed us</h3>
+      <p style="color:var(--muted);margin-top:6px;max-width:70ch">Discovery calls and the reports clinics already kept by hand. Each tracked supervision differently, which shaped the design more than any single feature request.</p>
+      <div class="clinics">
+        <div class="card"><div class="tag">Clinic A</div><h3>A BCBA team and an Excel sheet</h3><ul><li>BCBAs filled in a basic spreadsheet at the end of each week</li><li>Tracked from scheduled appointments, not billed sessions</li><li>Didn't use the existing supervision toggle or reports at all</li><li>Weeks 1–2 went to clients, weeks 3–4 to staff still under 5%</li></ul><p class="need"><b>Needed:</b> a monthly view per RBT showing progress against 5%.</p></div>
+        <div class="card"><div class="tag">Clinic B</div><h3>Exports, cross-checked by hand</h3><ul><li>Exported appointments and matched sessions that had a BCBA present</li><li>Checked mid-month to course-correct, then again to close the month</li><li>The export couldn't filter to supervised sessions</li><li>Kept a per-RBT folder ready for BACB audits</li></ul><p class="need"><b>Needed:</b> the RBT supervision report their previous system had.</p></div>
+        <div class="card"><div class="tag">Clinic C</div><h3>Supervision measured per client</h3><ul><li>Required to report a client's monthly case supervision % in some states and Medicaid reauthorizations</li><li>Copied worked and pending hours into a separate calculator every month</li><li>Planned around month-end gaps first, then weekly payer limits</li></ul><p class="need"><b>Needed:</b> a monthly case % on the client record, using 97155 ÷ (97153 + 97154).</p></div>
+      </div>
+      <p class="fine">Clinic names withheld.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.thresholds{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.big{font:700 clamp(44px,6vw,64px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--accent-ink)}
+.scale{position:relative;height:12px;border-radius:99px;margin:18px 0 8px;background:linear-gradient(90deg,#d9534f 0 25%,#e7b416 25% 50%,#2f8a4f 50% 100%)}
+.scale.client{background:linear-gradient(90deg,#d9534f 0 50%,#2f8a4f 50% 75%,#e7b416 75% 90%,#d9534f 90%)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.scope{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.scope ul{margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:15.5px}
+.scope li+li{margin-top:6px}
+</style>
+<section class="band sage" id="scope">
+  <div class="wrap stack-gap">
+    <div class="sec-head">
+      <p class="kicker">Synthesis and scope</p>
+      <h2>Design around three decisions</h2>
+      <p class="lede">The research pointed to one report that serves two moments: mid-month intervention and after-the-fact review. Staff and client supervision answer different questions, so they got separate views.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="tag">Prioritize</div><h3>Who needs action?</h3><p>Monthly status and a filterable roster surface the staff members who need attention first.</p></div>
+      <div class="card"><div class="tag">Plan</div><h3>Will scheduled time close the gap?</h3><p>Confirmed hours sit apart from scheduled supervision, so planned coverage never reads as completed work.</p></div>
+      <div class="card"><div class="tag">Explain</div><h3>Can I trace the number?</h3><p>Every percentage exposes its calculation and supporting sessions, and the CSV export carries the same breakdown.</p></div>
+    </div>
+    <div class="thresholds">
+      <div class="card"><div class="tag">Staff view</div><div class="big">5%</div><h3 style="margin-top:8px">Monthly supervision minimum</h3><p>Supervised hours measured against each RBT's confirmed supervisable hours.</p><div class="scale"></div><div class="ticks"><span>0%</span><span>Below</span><span>Meets 5%</span></div></div>
+      <div class="card"><div class="tag">Client view</div><div class="big">12.5%</div><h3 style="margin-top:8px">Target, with a 20% ceiling</h3><p>Clinics aim for 12.5% of a client's direct hours; 20% is typically the maximum, so the view flags both ends.</p><div class="scale client"></div><div class="ticks"><span>Under 12.5%</span><span>Nearing 20%</span><span>Over 20%</span></div></div>
+    </div>
+    <div class="scope">
+      <div class="card"><div class="tag">In the MVP</div><h3>What shipped first</h3><ul>
+        <li>Current-month staff and client overviews with status filters</li>
+        <li>Drill-down per provider with weekly hours and service-code breakdown</li>
+        <li>Actual and projected progress, labeled separately</li>
+        <li>Session-level CSV export for audits</li>
+        <li>Compliance by location</li>
+      </ul></div>
+      <div class="card"><div class="tag">Held back</div><h3>What waited, and why</h3><ul>
+        <li>Supervision data inside the scheduling week view</li>
+        <li>One form for scheduling supervision instead of two</li>
+        <li>Trends over time and scheduled exports, until demand was proven</li>
+        <li>Other requirements like face-to-face meetings and BCBA sign-off</li>
+      </ul></div>
+    </div>
+    <div class="card"><div class="tag">The hardest call</div><h3>Supervision isn't one percentage</h3><p>Clinics counted it differently: some compared 97155 only against 97153, others included group treatment (97154), and one measured it per client across every staff member rather than per RBT. Instead of forcing one number, the design keeps staff and client supervision as separate views with their own thresholds, and the drill-down breaks hours out by service code so every clinic can see exactly what was counted.</p></div>
+  </div>
+</section>
+
+<section class="band" id="exploration">
+  <div class="wrap stack-gap">
+    <div class="sec-head">
+      <p class="kicker">Design exploration</p>
+      <h2>From a broad dashboard to a focused report</h2>
+      <p class="lede">The explorations tested where the first signal should live and how much evidence to show before someone opens a record.</p>
+    </div>
+    <div class="grid">
+      <figure class="shot"><span class="vtag v-early">Round 1 · early exploration</span><img src="../img/explore-dashboard.webp" alt="Early supervision overview dashboard with metric cards and an action queue"><figcaption><h3>Explore a broader dashboard</h3><p>One overview mixing filters, gaps, scheduled coverage and operational metrics.</p><p><b style="color:var(--accent-ink)">Why it changed:</b> too much at once. Clinics wouldn't act on a number they couldn't reconcile, so the focus moved to one trustworthy report.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-early">Round 2 · exploration</span><img src="../img/explore-staff.webp" alt="Staff supervision report with three exception cards above a table"><figcaption><h3>Give staff its own report</h3><p>A dedicated staff view split people who met 5%, fell below it, or had no applicable data.</p><p><b style="color:var(--accent-ink)">Why it changed:</b> it defaulted to a weekly view, which implied a weekly 5% rule. The requirement is monthly, so the month became the default.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-early">Round 3 · exploration</span><img src="../img/explore-forecast.webp" alt="Staff report with a segmented compliance bar showing compliant, on track, at risk and below"><figcaption><h3>Separate status from forecast</h3><p>Later rounds showed scheduled coverage in the summary, telling apart who would likely reach the threshold from who still needed action.</p><p><b style="color:var(--accent-ink)">What carried forward:</b> the confirmed vs scheduled split became the core of the final design, alongside a separate client view.</p></figcaption></figure>
+    </div>
+    <div class="card"><div class="tag">What changed the direction</div><h3>Trust the numbers first, then surface the action</h3><p>The first recommendation was one large dashboard combining authorizations, utilization, cancellations and supervision. Research showed clinics wouldn't act on a number they couldn't reconcile, so the plan flipped: ship focused reports on validated calculations first, then add a thin action layer that reuses the same math instead of a second metric engine.</p></div>
+  </div>
+</section>
+
+<style>
+.pair{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.demo{display:grid;gap:20px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}}
+.rows{display:grid;gap:8px}
+.row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 16px;min-height:56px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);cursor:pointer}
+.row:hover{border-color:var(--muted)}
+.row[aria-pressed=true]{border-color:var(--accent)}
+.row:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row .n{font-weight:600}
+.row .n small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.row .p{font:600 18px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.st{font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.st.ok{background:#e3f3e8;color:#1f5135}.st.track{background:#fbefd0;color:#6a4a07}.st.risk{background:#fbe3df;color:#7a2a1f}
+.calc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;font-size:15px}
+.calc h3{font-size:17px;margin-bottom:12px}
+.calc .eq{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7;background:#f3f3f7;border-radius:10px;padding:12px 14px;margin-top:8px;overflow-wrap:anywhere}
+.calc .lbl{font-size:13px;font-weight:600;color:var(--accent);margin-top:16px}
+.bar{height:10px;border-radius:99px;background:#e4e4ea;margin-top:14px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:99px}
+.bar .a{background:#5fbf7f}.bar .b{background:#e7b416;opacity:.7}
+.bar .mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+<section class="band dark" id="experience">
+  <div class="wrap stack-gap">
+    <div class="sec-head">
+      <p class="kicker">Reporting experience</p>
+      <h2>See the gap. Then check the math.</h2>
+      <p class="lede">The final design pairs a month-level status summary with a detailed record view, so teams move from triage to evidence without rebuilding the calculation.</p>
+    </div>
+    <div class="pair">
+      <figure class="shot"><span class="vtag v-final">Final design</span><img src="../img/staff-report.webp" alt="RBT Supervision report: compliance bar at 50%, status cards, and staff table"><figcaption><h3>Start with who needs attention</h3><p>Status cards and a filterable roster make gaps visible. Confirmed and scheduled hours sit in separate columns, so meeting the baseline never blurs with being on track.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-final">Final design</span><img src="../img/drilldown.webp" alt="Side panel for one staff member showing monthly rollup, service code breakdown and weekly hours"><figcaption><h3>Follow the result to its source</h3><p>Opening a staff record shows confirmed and scheduled totals, a service-code breakdown, weekly hours, and who provided the supervision.</p></figcaption></figure>
+    </div>
+
+    <div>
+      <h3 style="font-size:24px">Try it: how each percentage is built</h3>
+      <p class="note" style="font-size:15px;margin-bottom:18px">Click a staff member to see the calculation the tooltip shows. Sample data.</p>
+      <div class="demo">
+        <div class="rows" id="rows"></div>
+        <div class="calc" id="calc" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="pair">
+      <figure class="shot"><span class="vtag v-final">Final design</span><img src="../img/client-report.webp" alt="Client supervision utilization report with exception cards for under 12.5%, near 20% and over 20%"><figcaption><h3>Keep client utilization separate</h3><p>The client view groups utilization around its own thresholds, so teams don't confuse it with staff supervision compliance.</p></figcaption></figure>
+      <div style="display:grid;gap:16px;align-self:start"><div class="card"><div class="tag">Design detail</div><h3>Projections are never shown as progress</h3><p>Every projected number states its assumption: that pending sessions get completed. Confirmed hours drive status; scheduled hours only inform the forecast.</p></div><div class="card"><div class="tag">Guardrails in the math</div><h3>Numbers people can defend</h3><p>Canceled hours are excluded and duplicates removed. Staff with no supervisable hours show "Not applicable" instead of a misleading 0%, and totals recalculate whenever a session changes.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="impact">
+  <div class="wrap stack-gap">
+    <div class="sec-head">
+      <p class="kicker">Validation and impact</p>
+      <h2>What changed for clinics</h2>
+      <p class="lede">The goal was less manual reconciliation and earlier intervention: one place to see supervision instead of a spreadsheet per clinic.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="tag">Validation</div><h3>Checked with the same clinics</h3><p>We walked the clinics from discovery through the design. They confirmed it would replace their Excel trackers and save hours of manual work.</p></div>
+      <div class="card"><div class="tag">Outcome</div><h3>Hours back, several times a month</h3><p>Work clinics repeated multiple times a month now happens in one place, with slices of their data they couldn't see before: by staff, client, location and month.</p></div>
+      <div class="card"><div class="tag">Reflection</div><h3>Simpler beat more</h3><p>We set out to give clinics a lot of data up front. Simpler made more sense: easy-to-read slices first, with the detail one click away when they want to dig in.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.next a{text-decoration:none;font-weight:600;padding:12px 0}
+</style>
+<footer class="foot">
+  <div class="wrap next">
+    <a href="../index.html#work">← All work</a>
+    <a href="camber-billing-rules.html">Next: Billing Rules V2 →</a>
+  </div>
+  <div class="wrap" style="margin-top:12px;font-size:14px">Screens shown use demo data.</div>
+</footer>
+
+<script>
+{
+  // Sample staff data: confirmed supervisable hours, confirmed supervised hours, pending scheduled supervision
+  const staff = [
+    {name:'Avery P.', loc:'North clinic', able:84.52, sup:0,    pend:2.25},
+    {name:'Sam R.',   loc:'Central',      able:73.50, sup:2.46, pend:0.75},
+    {name:'Casey M.', loc:'West',         able:96.20, sup:4.10, pend:1.00},
+    {name:'Jordan L.',loc:'North clinic', able:112.35,sup:6.24, pend:0}
+  ];
+  const f = n => n.toFixed(2);
+  const pct = n => (n*100).toFixed(1) + '%';
+  const status = s => {
+    const now = s.sup/s.able, proj = (s.sup+s.pend)/s.able;
+    if (now >= .05) return ['Meets 5%','ok'];
+    if (proj >= .05) return ['On track (scheduled)','track'];
+    return ['At risk','risk'];
+  };
+  const rows = document.getElementById('rows'), calc = document.getElementById('calc');
+  rows.innerHTML = staff.map((s,i) => {
+    const [t,c] = status(s);
+    return `<button class="row" type="button" data-i="${i}" aria-pressed="false"><span class="n">${s.name}<small>${s.loc}</small></span><span class="p">${pct(s.sup/s.able)}</span><span class="st ${c}">${t}</span></button>`;
+  }).join('');
+  const show = i => {
+    const s = staff[i], req = s.able*.05, now = s.sup/s.able, proj = (s.sup+s.pend)/s.able, [t] = status(s);
+    const scale = Math.max(.08, proj*1.25);
+    calc.innerHTML = `
+      <h3>${s.name} · ${t}</h3>
+      <div class="lbl">Required supervision</div>
+      <div class="eq">${f(s.able)} supervisable hrs × 0.05 = ${f(req)} hrs</div>
+      <div class="lbl">Confirmed progress</div>
+      <div class="eq">${f(s.sup)} ÷ ${f(s.able)} = ${pct(now)}</div>
+      <div class="lbl">Projected this month</div>
+      <div class="eq">${f(s.sup)} confirmed + ${f(s.pend)} pending = ${f(s.sup+s.pend)} hrs → ${pct(proj)}</div>
+      <div class="bar" role="img" aria-label="Confirmed ${pct(now)}, projected ${pct(proj)}, target 5%">
+        <i class="b" style="width:${proj/scale*100}%"></i><i class="a" style="width:${now/scale*100}%"></i>
+        <span class="mark" style="left:${.05/scale*100}%"></span>
+      </div>
+      <p class="note">Green is confirmed, yellow is scheduled, the dark line is the 5% minimum. Projections assume pending sessions are completed.</p>`;
+    rows.querySelectorAll('.row').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i));
+  };
+  rows.addEventListener('click', e => { const b = e.target.closest('.row'); if (b) show(+b.dataset.i); });
+  show(1);
+}
+</script>
+</body>
+</html>

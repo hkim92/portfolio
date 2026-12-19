@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prophia Abstract, a case study</title>
+<meta name="claude:search" content="A short product design case study about an AI tool that turns uploaded commercial leases into structured summaries in minutes. Readers scroll through the problem, research, phased launch, what shipped and early results, beside an illustrated upload-to-summary flow. Deep green and off-white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../index.html">John Kim</a>
+    <nav><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../John_Hyun_Kim_Resume.pdf" download>Résumé</a></nav>
+  </div>
+</header>
+
+<style>
+.cs-hero{padding:clamp(56px,8vw,104px) 0}
+.cs-hero .wrap{display:grid;gap:44px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+@media(max-width:900px){.cs-hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.snap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin-top:32px;font-size:15px;color:var(--muted)}
+.snap b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.live{display:inline-block;margin-top:28px;color:var(--accent);font-weight:600}
+/* illustration: lease in, abstract out */
+.ill{display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,1.3fr);gap:14px;align-items:center}
+.doc{background:#f7f5ef;border-radius:10px;padding:16px;aspect-ratio:3/4;box-shadow:0 18px 40px -20px rgb(0 0 0/.35);position:relative}
+.doc i{display:block;height:6px;border-radius:3px;background:#d6d2c6;margin-bottom:8px}
+.doc i:nth-child(3n){width:70%}.doc i:nth-child(4n){width:85%}
+.doc i.hl{background:#c7c3ff}
+.doc b{position:absolute;bottom:12px;left:16px;font-size:12px;color:#5b5b66;font-weight:600}
+.arrow{color:var(--accent);font-size:28px}
+.sum{background:#fff;color:#17171c;border-radius:12px;padding:16px;box-shadow:0 18px 40px -20px rgb(0 0 0/.35);font-size:13px}
+.sum h4{margin:0 0 10px;font-size:14px;display:flex;justify-content:space-between}
+.sum h4 span{font-weight:600;font-size:11px;background:#e3f3e8;color:#1f5135;padding:2px 8px;border-radius:99px}
+.sum div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:7px 0;border-top:1px solid #ecebe4}
+.sum div em{font-style:normal;color:#5b5b66}
+.sum div s{text-decoration:none;font-size:11px;color:#4338ca;background:#ecebff;padding:1px 6px;border-radius:5px;align-self:center}
+.ill-note{grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:4px}
+@media(max-width:520px){.ill{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}.doc{aspect-ratio:auto;height:180px}}
+</style>
+<section class="cs-hero dark">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Prophia · Product design case study</p>
+      <h1>Lease abstraction in minutes, not days</h1>
+      <p class="lede">Prophia Abstract is a self-serve AI tool: upload a commercial lease and get a structured summary of its key terms in minutes. It brought Prophia's enterprise lease intelligence to smaller investors for the first time.</p>
+      <div class="snap">
+        <div><b>Role</b>Sole designer, owning design and product from 0 to 1</div>
+        <div><b>Timeline</b>3 months</div>
+        <div><b>Team</b>3 engineers, 3 data scientists</div>
+        <div><b>Platform</b>Web, B2C</div>
+      </div>
+      <a class="live" href="https://johnhyunkim.com/work/prophia-abstract-ai-abstraction-tool-yn5za">Read the detailed portfolio piece →</a>
+    </div>
+    <div class="ill" aria-label="Illustration: a lease document turns into an abstract summary with page references">
+      <div class="doc"><i></i><i></i><i class="hl"></i><i></i><i></i><i></i><i class="hl"></i><i></i><i></i><i></i><i></i><i class="hl"></i><i></i><b>Lease_Suite400.pdf</b></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="sum">
+        <h4>Abstract summary <span>Completed</span></h4>
+        <div><em>Tenant</em><s>p. 1</s></div>
+        <div><em>Commencement date</em><s>p. 2</s></div>
+        <div><em>Base rent schedule</em><s>p. 4</s></div>
+        <div><em>Renewal options</em><s>p. 11</s></div>
+        <div><em>Termination rights</em><s>p. 14</s></div>
+        <div><em>+ 35 more terms</em><s>Export</s></div>
+      </div>
+      <p class="ill-note">Illustration of the flow, not a product screenshot.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;gap:40px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.two p+p{margin-top:14px}
+.two p{color:var(--muted)}
+.comp{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.comp span{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+</style>
+<section class="band">
+  <div class="wrap stack-gap">
+    <div class="two">
+      <div>
+        <p class="kicker">The problem</p>
+        <h2>Leases are long. Answers shouldn't be.</h2>
+      </div>
+      <div>
+        <p>Pulling rent schedules, dates and options out of a commercial lease takes hours, sometimes days, per document. Prophia's enterprise product already did this with AI, but it was built and priced for large portfolios.</p>
+        <p>The opportunity was a lighter, self-serve version that a smaller investor could pick up, pay for and get value from in a single session.</p>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <p class="kicker">Research</p>
+        <h3>Know the field, then test with real users</h3>
+        <p style="margin-top:10px">I mapped the competitive landscape across lease-specific tools and general document parsers, then ran moderated prototype tests and surveys, and watched real sessions in PostHog. Prospective users and existing Prophia customers joined as beta users and design partners.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Competitive scan</div>
+        <h3>10 products across two categories</h3>
+        <div class="comp"><span>LeaseAI</span><span>Predio</span><span>AbstractCRE</span><span>Bryckel</span><span>Kolena</span><span>Prismera</span><span>JLL</span><span>Handl</span><span>Docparser</span><span>Contract IO</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));counter-reset:s}
+.steps .card{position:relative}
+.steps .card::before{counter-increment:s;content:"Phase " counter(s);display:block;font-size:13px;font-weight:600;color:var(--accent-ink);margin-bottom:6px}
+.feat{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.feat ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.feat li+li{margin-top:5px}
+</style>
+<section class="band sage">
+  <div class="wrap stack-gap">
+    <div style="max-width:760px">
+      <p class="kicker">Approach</p>
+      <h2>Ship small, learn fast, then expand</h2>
+      <p class="lede">I started with flows before UI and used low-fidelity wireframes to get stakeholders aligned early. Prototypes built in v0 and Lovable let us put real interactions in front of users within days.</p>
+    </div>
+    <div class="steps">
+      <div class="card"><h3>Free alpha</h3><p>An Excel export of the abstract summary, offered free to build reach and see what people actually used.</p></div>
+      <div class="card"><h3>Single-document abstract</h3><p>The core flow on one lease at a time, to gather focused feedback on the summary itself.</p></div>
+      <div class="card"><h3>Full product</h3><p>Multi-document abstraction, editing, references and payments, built with the data science team's full data set.</p></div>
+    </div>
+    <div>
+      <h3 style="font-size:24px;margin-bottom:16px">What shipped</h3>
+      <div class="feat">
+        <div class="card"><div class="tag">Abstract summary</div><h3>40+ lease terms</h3><ul><li>Choose which terms to abstract</li><li>Document viewer with page references</li><li>Multi-document abstraction that tracks amendment order</li><li>Edit or reset any value; export</li></ul></div>
+        <div class="card"><div class="tag">Getting started</div><h3>Upload to answer</h3><ul><li>Single and multi-document upload</li><li>Abstraction table with clear in-progress, completed and failed states</li><li>Sign-in with Google, Microsoft or Okta</li></ul></div>
+        <div class="card"><div class="tag">Self-serve business</div><h3>Pay and go</h3><ul><li>Stripe payments and history</li><li>Promo codes</li><li>A new B2C design system: friendlier, more approachable components than the enterprise product</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.results{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:36px}
+.results b{display:block;font:700 clamp(40px,5vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--accent)}
+.results span{display:block;margin-top:10px;color:var(--muted);font-size:15.5px}
+</style>
+<section class="band dark">
+  <div class="wrap">
+    <p class="kicker">Results</p>
+    <h2>Growth from word of mouth</h2>
+    <div class="results">
+      <div><b>5,000+</b><span>documents abstracted in the first month</span></div>
+      <div><b>50%</b><span>week-over-week user growth, about a month after launch</span></div>
+      <div><b>Organic</b><span>adoption spreading through referrals, with design partners steering what shipped next</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <a href="../index.html#work" style="text-decoration:none;font-weight:600">← All work</a>
+    <span>John Kim · <a href="mailto:johnkim92@gmail.com">johnkim92@gmail.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

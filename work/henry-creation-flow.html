@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henry creation flow, a case study</title>
+<meta name="claude:search" content="A product design case study about redesigning the step-by-step flow for creating commercial real estate pitch decks, with AI filling in data and drafting the narrative and executive summary. Readers scroll through context, personas, research findings, the four-part approach and product screens. Deep green and off-white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../index.html">John Kim</a>
+    <nav><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../John_Hyun_Kim_Resume.pdf" download>Résumé</a></nav>
+  </div>
+</header>
+
+<style>
+.cs-hero{padding:clamp(56px,8vw,104px) 0 0;overflow:hidden}
+.snap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:16px 28px;margin-top:32px;font-size:15px;color:var(--muted);max-width:760px}
+.snap b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.hero-shot{margin-top:48px;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -6px 40px -18px rgb(0 0 0/.35);border:1px solid var(--line);max-width:980px}
+.hero-shot img{width:100%}
+</style>
+<section class="cs-hero dark">
+  <div class="wrap">
+    <p class="kicker">Henry.AI · Product design case study</p>
+    <h1>Creation flow: let AI fill in the blanks</h1>
+    <p class="lede">Henry turns commercial real estate data into pitch decks. The flow for creating a deck felt segmented and confusing, and some users got frustrated enough to drop off. I redesigned it so AI handles the tedious parts and the whole platform feels like one product.</p>
+    <div class="snap">
+      <div><b>Role</b>Head of Design</div>
+      <div><b>Team</b>Engineering</div>
+      <div><b>Timeline</b>4 weeks, design to production</div>
+    </div>
+    <div class="hero-shot"><span class="vtag v-final">Final design</span><img src="../img/henry-cf-property.webp" alt="Property Details step of the deck creation flow with a grid of asset class cards"></div>
+  </div>
+</section>
+
+<style>
+.split{display:grid;gap:40px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.persona-bar{display:flex;height:52px;border-radius:12px;overflow:hidden;margin:18px 0 14px;font-weight:600;font-size:15px}
+.persona-bar span{display:flex;align-items:center;padding:0 14px}
+.persona-bar .an{flex:80;background:var(--deep);color:#eef3ee}
+.persona-bar .br{flex:20;background:var(--accent);color:#17171c}
+.bul{margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:15.5px}
+.bul li+li{margin-top:7px}
+.comp{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.comp span{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+</style>
+<section class="band">
+  <div class="wrap stack-gap">
+    <div class="split">
+      <div>
+        <p class="kicker">Who it's for</p>
+        <h2>Two users, opposite speeds</h2>
+        <p class="lede">Most users are analysts who check every input. A smaller group are brokers who want to get through as fast as possible. The flow had to suit both.</p>
+      </div>
+      <div class="card">
+        <div class="persona-bar" role="img" aria-label="Analysts are 80% of users, brokers 20%"><span class="an">Analysts 80%</span><span class="br">20%</span></div>
+        <p><b style="color:var(--ink)">Analysts</b> review data inputs carefully and take their time to make sure everything is accurate.</p>
+        <p><b style="color:var(--ink)">Brokers</b> want to get through creation with the least friction possible.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="card">
+        <div class="tag">Research</div>
+        <h3>What I looked at</h3>
+        <ul class="bul">
+          <li>LogRocket sessions across user types, tracking drop-offs and hotspots</li>
+          <li>5 moderated interviews with design partners, walking through each step</li>
+          <li>A creation-flow outline to validate the ideal order of steps</li>
+          <li>Competitors and adjacent products</li>
+        </ul>
+        <div class="comp"><span>Chronicle</span><span>Gamma</span><span>Canva</span><span>PowerPoint</span><span>Airbnb</span></div>
+      </div>
+      <div class="card">
+        <div class="tag">What users told us</div>
+        <h3>Pain points</h3>
+        <ul class="bul">
+          <li>Required fields had no guardrails showing what still needed completing</li>
+          <li>The narrative and executive summary steps were too vague to act on</li>
+          <li>Users wanted to jump between steps, filling in what they had and skipping what they didn't</li>
+          <li>Endless data entry with no mental break, and inconsistent UI from step to step</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap stack-gap">
+    <div style="max-width:760px">
+      <p class="kicker">Where it started</p>
+      <h2>From seven disconnected steps to four parts</h2>
+      <p class="lede">The original flow asked for everything up front, one screen at a time. Mapping the ideal order with users is what reshaped it.</p>
+    </div>
+    <div class="prog">
+      <div class="ver">
+        <div class="pic"><img src="../img/henry-cf-old.webp" alt="Previous creation flow: a seven-step stepper with deck type cards and an address field"></div>
+        <div><span class="vl v-before">Before · previous flow</span><h3>Seven steps, all manual</h3><p>Strategy, upload, photos, add-ons, narrative, team and slides, each its own step with plain option cards and no guidance.</p><div class="why"><b>Why it changed</b>Users didn't know which fields were required, the narrative step was too vague to act on, and they couldn't skip ahead with the data they already had.</div></div>
+      </div>
+      <div class="ver flip">
+        <div class="pic"><img src="../img/henry-cf-flowmap.webp" alt="Flow map of the first-time creation flow from deck type through narrative, executive summary and theme selection"></div>
+        <div><span class="vl v-early">Mapping · ideal order</span><h3>Mapping the order of operations</h3><p>A flow map of every decision from deck type to theme, used in research calls to check the order users expected.</p><div class="why"><b>Why it changed</b>It showed where AI could prefill or draft (labels, narrative, summary) and that themes belonged inside creation, which led to the four-part structure.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.parts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:28px}
+.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.part small{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:99px;margin-bottom:10px}
+.part .s{background:#ecebff;color:#4338ca}.part .e{background:#fbefd0;color:#6a4a07}.part .n{background:#e4e7fb;color:#2c3a9a}
+.part h3{font-size:17px}
+.part p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.walk{display:grid;gap:56px;margin-top:8px}
+.step{display:grid;gap:32px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center}
+.step:nth-child(even){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.step:nth-child(even) .copy{order:2}
+@media(max-width:860px){.step,.step:nth-child(even){grid-template-columns:minmax(0,1fr)}.step:nth-child(even) .copy{order:0}}
+.step .copy p{color:var(--muted);margin-top:10px}
+.ai{display:inline-block;font-size:12.5px;font-weight:600;color:#2c3a9a;background:#e4e7fb;padding:3px 9px;border-radius:99px;margin-bottom:10px}
+</style>
+<section class="band sage">
+  <div class="wrap stack-gap">
+    <div style="max-width:780px">
+      <p class="kicker">Approach</p>
+      <h2>Fill in what we know. Let AI draft the rest.</h2>
+      <p class="lede">Prefill any data we can source accurately. Where it gets complex, AI generates a first draft and the user decides to keep, edit or delete it. Then break the flow into four parts with small moments of relief between the heavy steps.</p>
+    </div>
+      <div class="parts">
+        <div class="part"><small class="s">Streamline</small><h3>1 · Deck type, property, people</h3><p>Quick, simple choices.</p></div>
+        <div class="part"><small class="s">Streamline</small><h3>2 · Files, images, links</h3><p>Auto-labelled while you move on.</p></div>
+        <div class="part"><small class="e">Expand</small><h3>3 · Narrative and summary</h3><p>Where AI does the most work.</p></div>
+        <div class="part"><small class="n">New</small><h3>4 · Themes and review</h3><p>Reuse a look in one click.</p></div>
+      </div>
+
+    <div class="walk">
+      <div class="step">
+        <div class="copy"><span class="ai">AI assisted</span><h3>Fast setup, then upload once</h3><p>Asset class is a grid of picture cards and the address is a single search (shown above), so brokers move through in seconds. A step tracker lets anyone jump between steps. Documents are labelled automatically before the next screen loads, and images process in the background. If something conflicts, such as no comps found or two financial models, Henry asks the user to decide.</p></div>
+        <figure class="shot"><span class="vtag v-final">Final design</span><img src="../img/henry-cf-upload.webp" alt="Upload step with a drag and drop area and a file list split into documents and images"></figure>
+      </div>
+      <div class="step">
+        <div class="copy"><span class="ai">AI assisted</span><h3>Show where the story comes from</h3><p>The narrative step surfaces property and market findings pulled from the user's own documents. Picking findings shapes the deck's voice, and shows users exactly where Henry got its data.</p></div>
+        <figure class="shot"><span class="vtag v-final">Final design</span><img src="../img/henry-cf-narrative.webp" alt="Narrative step with a prompt and selectable key findings"></figure>
+      </div>
+      <div class="step">
+        <div class="copy"><span class="ai">AI assisted</span><h3>A summary you can steer</h3><p>The executive summary is generated from the findings the user chose. They can paste their own, edit directly, or tell AI what to change and regenerate.</p></div>
+        <figure class="shot"><span class="vtag v-final">Final design</span><img src="../img/henry-cf-summary.webp" alt="Executive Summary step with generated text and an Edit with AI prompt box"></figure>
+      </div>
+      <div class="step">
+        <div class="copy"><span class="ai">New</span><h3>Themes, reused</h3><p>Users can reuse the theme from a previous deck of the same type, browse themes made for them, or generate one from an example deck. This was originally a later roadmap item; I moved it up so it shipped with the new creation flow.</p></div>
+        <figure class="shot"><span class="vtag v-final">Final design</span><img src="../img/henry-cf-themes.webp" alt="Select Deck Theme and Styling screen with previously used themes and a Browse Themes option"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap stack-gap">
+    <div style="max-width:760px">
+      <p class="kicker">Outcome</p>
+      <h2>A foundation the rest of the product builds on</h2>
+      <p class="lede">The redesign went from design to production in four weeks, with a modernized UI, reworked workflows and the features users expect from a deck creation tool.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <a href="../index.html#work" style="text-decoration:none;font-weight:600">← All work</a>
+    <a href="henry-editor-revamp.html" style="text-decoration:none;font-weight:600">Next: Editor revamp →</a>
+  </div>
+</footer>
+
+</body>
+</html>

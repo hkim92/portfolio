@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billing Rules V2, a Camber case study</title>
+<meta name="claude:search" content="A product design case study about combining fee schedules and billing modifiers into one view in healthcare billing software, with guardrails that block duplicate or invalid rates. Readers scroll through the problem, research, design decisions, product screens and the result. Off-white with indigo accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../index.html">John Kim</a>
+    <nav><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../John_Hyun_Kim_Resume.pdf" download>Résumé</a></nav>
+  </div>
+</header>
+
+<section class="cs-hero dark">
+  <div class="wrap">
+    <p class="kicker">Camber Health · Product design case study</p>
+    <h1>Billing Rules V2: rates and modifiers in one place</h1>
+    <p class="lede">ABA clinics set up fee schedules on one page and billing modifiers on another, with no clear link between them. A missing or duplicated rule meant claims stalled later as "unloaded" tasks. I combined them into one view that explains every rate and stops mistakes as they're entered.</p>
+    <div class="snap">
+      <div><b>Role</b>Senior product designer, end to end</div>
+      <div><b>Team</b>Engineering, CX and implementation</div>
+      <div><b>Result</b>90% fewer claim submission errors</div>
+    </div>
+    <div class="hero-shot"><span class="vtag v-final">Final design</span><img src="../img/billing-fee-schedules.webp" alt="Fee Schedules page: payers on the left, and a table of fee schedules grouped by service code with modifiers and rates"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap stack-gap">
+    <div class="split">
+      <div>
+        <p class="kicker">The problem</p>
+        <h2>Two pages, one rule, no connection</h2>
+        <p class="lede">Internal and clinic users couldn't tell how fee schedules and modifiers worked together, or which rate a claim would actually use.</p>
+      </div>
+      <div class="card">
+        <div class="tag">What went wrong</div>
+        <ul class="bul">
+          <li>A fee schedule created without its matching billing modifier left claims stuck as unloaded tasks</li>
+          <li>A modifier without a matching fee schedule never triggered at all</li>
+          <li>Nobody knew where telehealth and other non-rate modifiers belonged</li>
+          <li>Users created duplicates, sometimes with different fees, instead of updating what existed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <div class="tag">Who it's for</div>
+        <h3>Billing users and implementation managers</h3>
+        <p>Clinic billing teams wanted to enter rates right the first time and audit them quickly. Camber's implementation managers wanted to stop jumping between two pages to set up a payer.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Research</div>
+        <h3>Testing with both sides</h3>
+        <p>User testing and research sessions with Camber's implementation team and with clinic billing teams, plus a clean-up audit of existing billing rules to see where setups broke.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap stack-gap">
+    <div style="max-width:760px">
+      <p class="kicker">How it evolved</p>
+      <h2>Four versions before the final</h2>
+      <p class="lede">Each round fixed one problem and exposed the next. These are the steps between the old product and what shipped.</p>
+    </div>
+    <div class="prog">
+      <div class="ver">
+        <div class="pic"><img src="../img/billing-v0-modal.webp" alt="Original Add Modifier Rule form with payer, service code and other dropdowns"></div>
+        <div><span class="vl v-before">Before · original product</span><h3>Modifiers in a separate form</h3><p>Billing modifiers were added through their own form, with nothing tying them to the fee schedule they changed.</p><div class="why"><b>Why it changed</b>Nothing showed which rate a modifier affected, so a missing pair only surfaced weeks later as a stuck claim.</div></div>
+      </div>
+      <div class="ver flip">
+        <div class="pic"><img src="../img/billing-v1-three-tables.webp" alt="Billing Rules page with fee schedules, modifier rules and place of service rules in three stacked tables"></div>
+        <div><span class="vl v-early">V1 · one page, three tables</span><h3>Everything on one page</h3><p>Fee schedules, modifier rules and place-of-service rules moved onto one page per payer, as three stacked tables.</p><div class="why"><b>Why it changed</b>Users could finally see everything, but understanding one rate still meant cross-referencing three tables.</div></div>
+      </div>
+      <div class="ver">
+        <div class="pic"><img src="../img/billing-v2-paired-setup.webp" alt="Billing rules setup dialog with fee schedules on the left and modifier rules on the right"></div>
+        <div><span class="vl v-early">Exploration · paired setup</span><h3>Build both lists side by side</h3><p>A setup flow that created fee schedules and their paired modifier rules next to each other, with the fee schedule required first.</p><div class="why"><b>Why it changed</b>Pairing helped, but users still had to keep two lists in sync. The fix was making them one thing, not two things next to each other.</div></div>
+      </div>
+      <div class="ver flip">
+        <div class="pic"><img src="../img/billing-v3-combined-early.webp" alt="Early combined billing rules table grouped by service code with expandable rate rows"></div>
+        <div><span class="vl v-early">Exploration · first combined table</span><h3>One entity, grouped by service code</h3><p>The first single table: each service code expands to show its rates and modifiers together.</p><div class="why"><b>Why it changed</b>It proved one combined entity worked. But rate and non-rate modifiers were still mixed, so the final split those into tabs and added a plain-language summary to every rate.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.walk{display:grid;gap:56px}
+.step{display:grid;gap:32px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center}
+.step:nth-child(even){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.step:nth-child(even) .copy{order:2}
+@media(max-width:860px){.step,.step:nth-child(even){grid-template-columns:minmax(0,1fr)}.step:nth-child(even) .copy{order:0}}
+.step .copy p{color:var(--muted);margin-top:10px}
+.step .copy .bul{margin-top:12px}
+</style>
+<section class="band sage">
+  <div class="wrap stack-gap">
+    <div style="max-width:760px">
+      <p class="kicker">The design</p>
+      <h2>Show what applies and why, then make mistakes hard</h2>
+    </div>
+    <div class="walk">
+      <div class="step">
+        <div class="copy"><h3>One combined table</h3><p>Fee schedules and rate-affecting modifiers now live together, rolled up by service code and effective date, so users see every rate variation for a code in one place. Non-rate modifiers (telehealth, for example) and place-of-service rules each moved to their own tab.</p></div>
+        <figure class="shot"><span class="vtag v-final">Final design</span><img src="../img/billing-modifiers.webp" alt="Non-Rate Affecting Modifier tab listing telehealth and other claim modifiers"></figure>
+      </div>
+      <div class="step">
+        <div class="copy"><h3>Every rate explained in plain language</h3><p>Each fee schedule has a summary that spells out what gets billed, what gets paid and which modifiers are added, so internal and clinic users can check a rule without decoding the settings.</p></div>
+        <figure class="shot" style="max-width:560px;justify-self:center"><span class="vtag v-final">Final design</span><img src="../img/billing-rate-summary.webp" alt="Rate summary card explaining the claim amount, expected payment and modifiers in plain language"></figure>
+      </div>
+      <div class="step">
+        <div class="copy"><h3>Guardrails while you create</h3><p>One form creates several rate variations at once, and blocks the errors that used to surface weeks later.</p>
+          <ul class="bul"><li>Duplicates are flagged inline and the create button is disabled</li><li>A charge rate below the agreed rate shows an error</li><li>Fields that don't apply without a modifier lock to "All"</li><li>Leaving with unsaved changes asks before discarding</li></ul></div>
+        <figure class="shot"><span class="vtag v-final">Final design</span><img src="../img/billing-add-fee.webp" alt="Add Fee Schedule form showing a duplicate rate flagged with an error"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.results{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:32px}
+.results div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.results b{display:block;font:700 clamp(40px,5vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--accent-ink)}
+.results span{display:block;margin-top:10px;color:var(--muted);font-size:15.5px}
+</style>
+<section class="band dark">
+  <div class="wrap">
+    <p class="kicker">Result</p>
+    <h2>Rates entered right the first time</h2>
+    <div class="results">
+      <div><b>90%</b><span>fewer claim submission errors for ABA clinics</span></div>
+      <div><b>800</b><span>potential lines of errors removed from the backend</span></div>
+      <div><b>1 table</b><span>instead of three separate tables of modifiers and rates that had to be linked together</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap next">
+    <a href="supervision-reporting.html">← Supervision reporting</a>
+    <a href="camber-design-principles.html">Next: Design principles →</a>
+  </div>
+</footer>
+
+</body>
+</html>
