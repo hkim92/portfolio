@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camber scheduling, a case study</title>
+<meta name="claude:search" content="A product design case study about a scheduling calendar for ABA therapy clinics, built so a billing company captures session data at the source. Readers follow the problem, research questions, three versions from early exploration to the redesigned calendar, and the key features. Off-white with indigo accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../index.html">John Kim</a>
+    <nav><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../John_Hyun_Kim_Resume.pdf" download>Résumé</a></nav>
+  </div>
+</header>
+
+<section class="cs-hero dark">
+  <div class="wrap">
+    <p class="kicker">Camber Health · Product design case study</p>
+    <h1>Scheduling: capturing data at the source</h1>
+    <p class="lede">Camber handles billing for ABA clinics, but sessions were scheduled in each clinic's EHR, so errors started upstream where Camber couldn't see them. I designed a scheduling tool that does more than the clinics' EHRs offered, making it easier for them to move their whole workflow onto Camber, with session data accurate from the moment it's booked.</p>
+    <div class="snap">
+      <div><b>Role</b>Senior product designer</div>
+      <div><b>Users</b>Schedulers, BCBAs and clinic admins</div>
+      <div><b>Shipped</b>V1 MVP, then a V2 redesign</div>
+    </div>
+    <div class="hero-shot"><span class="vtag v-final">V2 · redesign</span><img src="../img/sched-v2-week.webp" alt="Redesigned scheduling calendar: staff grouped by location on the left, a week of color-coded sessions, lunch, non-billable time and canceled sessions"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap stack-gap">
+    <div class="split">
+      <div>
+        <p class="kicker">Why scheduling</p>
+        <h2>Billing is only as good as the schedule behind it</h2>
+        <p class="lede">A session booked without the right authorization or service code becomes a billing problem weeks later. Owning the schedule let Camber catch those gaps where they start.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Goals</div>
+        <ul class="bul">
+          <li>Make day-to-day scheduling faster and more flexible than the clinics' EHRs</li>
+          <li>Tie every session to a valid authorization, so it can be billed cleanly</li>
+          <li>Give clinics one place for clients, staff, schedules and billing</li>
+          <li>Make moving off their EHR feel like an upgrade, not a migration</li>
+        </ul>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <div class="tag">Research questions</div>
+        <h3>How clinics actually schedule</h3>
+        <ul class="bul">
+          <li>Who builds schedules: a dedicated scheduler, or BCBAs themselves?</li>
+          <li>How far ahead are sessions booked, and do they recur with the same staff?</li>
+          <li>Which payer rules constrain scheduling?</li>
+          <li>How are non-billable time, substitutes and last-minute changes handled?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="tag">Core jobs</div>
+        <h3>Workflows the design had to pass</h3>
+        <ul class="bul">
+          <li>Schedule a session, non-billable time, away time or lunch</li>
+          <li>Handle a same-day cancellation and find someone available to cover</li>
+          <li>Set up a recurring session, then change or reassign it</li>
+          <li>Schedule supervision alongside direct sessions</li>
+          <li>Compare several staff side by side and see change history</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap stack-gap">
+    <div style="max-width:760px">
+      <p class="kicker">How it evolved</p>
+      <h2>Three versions, each simpler to use</h2>
+      <p class="lede">The first ideas tried to show everything at once. Each round removed a step between a scheduler and a booked session.</p>
+    </div>
+    <div class="prog">
+      <div class="ver">
+        <div class="pic"><img src="../img/sched-v0-explore.webp" alt="Early exploration showing staff and client columns side by side for each day of the week"></div>
+        <div><span class="vl v-early">Early exploration</span><h3>Every staff member and client, side by side</h3><p>Each day split into a column per selected person, staff and clients together, with changes held in a draft until published.</p><div class="why"><b>Why it changed</b>Columns multiplied with every person selected, and mixing staff and clients made it hard to tell whose calendar you were in. The design moved to a clear view per person instead.</div></div>
+      </div>
+      <div class="ver flip">
+        <div class="pic"><img src="../img/sched-v1-mvp.webp" alt="Scheduling V1: a single staff member's week with sessions, lunch, non-billable time, an away block and a canceled session"></div>
+        <div><span class="vl v-early">V1 · shipped MVP</span><h3>One person's week, with draft mode</h3><p>A focused week view per staff member or client, with distinct states for sessions, supervision, lunch, non-billable time, away time and cancellations. Changes were made in draft mode, then published together.</p><div class="why"><b>Why it changed</b>Draft mode added a step to every small edit, recurring sessions couldn't be edited without a duplicate workaround, and larger clinics had no way to narrow long staff lists.</div></div>
+      </div>
+      <div class="ver">
+        <div class="pic"><img src="../img/sched-v1-create-draft.webp" alt="V1 Create Appointment form in draft mode with staff, clients, service code, authorization, location, date and recurrence"></div>
+        <div><span class="vl v-early">V1 · create appointment</span><h3>One form for every kind of event</h3><p>Sessions, non-billable time, out-of-office and lunch shared one form. Authorization and location only unlock once a client and service code are chosen, so a session can't be booked against the wrong one.</p><div class="why"><b>What carried forward</b>The dependent fields stayed in V2. The draft badge went away once edits saved immediately by default.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.feat2 figure{display:flex;flex-direction:column}
+.feat2 .pic{background:var(--deep-2);border-radius:10px;padding:16px;display:grid;place-items:center;min-height:300px}
+.feat2 .pic img{max-height:340px;width:auto;max-width:100%;border-radius:8px;box-shadow:0 6px 24px -12px rgb(0 0 0/.3)}
+</style>
+<section class="band sage">
+  <div class="wrap stack-gap">
+    <div style="max-width:760px">
+      <p class="kicker">V2 · the redesign</p>
+      <h2>Built for how clinics actually work</h2>
+      <p class="lede">Edits now save instantly, like Google Calendar, with draft mode kept as an option. Around that, V2 added what schedulers had been working around.</p>
+    </div>
+    <div class="feat2">
+      <figure class="shot"><div class="pic"><img src="../img/sched-v2-locations.webp" alt="Staff list grouped by location with expand and collapse"></div><figcaption><h3>Filter by location</h3><p>Staff and clients grouped by primary location, with separate tabs and a clear count of who's selected.</p></figcaption></figure>
+      <figure class="shot"><div class="pic"><img src="../img/sched-v2-utilization.webp" alt="Hour utilization popover showing hours scheduled for the day, week and month"></div><figcaption><h3>Hours at a glance</h3><p>A utilization popover shows each person's scheduled hours against capacity for the day, week and month.</p></figcaption></figure>
+      <figure class="shot"><div class="pic"><img src="../img/sched-v2-supervision.webp" alt="Create Appointment form with a supervision section for service code and supervisor"></div><figcaption><h3>Supervision while booking</h3><p>Supervision can be added in the same form as the session, the data behind the supervision reports.</p></figcaption></figure>
+    </div>
+    <figure class="shot"><span class="vtag v-final">V2 · custom recurrence</span><img src="../img/sched-v2-recurrence.webp" alt="Custom recurrence dialogs for weekly, daily and monthly repeats with end options"><figcaption><h3>Recurrence you can actually edit</h3><p>Custom repeat rules by day, week or month, with end dates or a set number of occurrences, and the rule visible on every recurring session.</p></figcaption></figure>
+    <div class="grid">
+      <div class="card"><div class="tag">Clarity</div><h3>Confirmed vs scheduled</h3><p>Confirmed sessions are filled and scheduled ones outlined, so status reads at a glance. Canceled sessions are struck through instead of disappearing.</p></div>
+      <div class="card"><div class="tag">Safety</div><h3>Guardrails, not friction</h3><p>Cancel and delete ask for confirmation, and canceled sessions can be restored, so instant saving doesn't mean losing work.</p></div>
+      <div class="card"><div class="tag">Next</div><h3>Authorizations that follow the session</h3><p>The follow-on work: keep every session, including recurring ones, tied to a valid authorization when auths change, instead of relinking by hand.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap next">
+    <a href="supervision-reporting.html">← Supervision reporting</a>
+    <a href="camber-billing-rules.html">Next: Billing Rules V2 →</a>
+  </div>
+</footer>
+
+</body>
+</html>
