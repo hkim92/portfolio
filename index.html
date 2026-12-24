@@ -14,7 +14,7 @@
 <header class="top">
   <div class="wrap">
     <a href="index.html">John Kim</a>
-    <nav><a href="#work">Work</a><a href="#about">About</a><a href="https://johnhyunkim.com/"><span class="hide-sm">Previous portfolio</span><span class="show-sm">Portfolio</span> ↗</a><a href="John_Hyun_Kim_Resume.pdf" download>Résumé</a></nav>
+    <nav><a href="#work">Work</a><a href="#about">About</a><a href="#hire"><span class="hide-sm">Work with me</span><span class="show-sm">Hire me</span></a><a href="https://johnhyunkim.com/"><span class="hide-sm">Previous portfolio</span><span class="show-sm">Portfolio</span> ↗</a><a href="John_Hyun_Kim_Resume.pdf" download>Résumé</a></nav>
   </div>
 </header>
 
@@ -198,6 +198,48 @@ a.piece:hover{transform:translateY(-3px);box-shadow:0 14px 34px -18px rgb(0 0 0/
         <li><b>Cvent · Product Designer</b><time>2021</time><p>Reporting and virtual conference experiences for large B2B and B2C platforms.</p></li>
       </ul>
       <p class="tools"><b style="color:var(--ink)">Tools</b> Figma, Figma Make, Claude Code, Cursor, Framer, Storybook, Dovetail, PostHog, Linear · <b style="color:var(--ink)">Education</b> BA Economics, University of Maryland; UX Design, General Assembly</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.offers{margin-top:40px}
+.offers .card{display:flex;flex-direction:column;padding:24px}
+.offers .price{margin-top:auto;padding-top:20px;color:var(--ink);font-weight:600}
+.hire-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:32px}
+.hire-cta .btn{margin-top:0}
+.hire-cta p{font-size:15px;color:var(--muted)}
+@media(max-width:430px){.top nav{gap:11px;font-size:13px}}
+@media(max-width:350px){.top nav{gap:8px;font-size:12px}.top a{font-size:12px}}
+</style>
+<section class="band" id="hire">
+  <div class="wrap">
+    <p class="kicker">Work with me</p>
+    <h2>Got a complex product to simplify?</h2>
+    <p class="lede">I take on a small number of freelance projects with B2B startups, mostly AI and data-heavy products that are powerful but hard to pick up.</p>
+    <div class="grid offers">
+      <div class="card">
+        <div class="tag">1 week</div>
+        <h3>Product audit</h3>
+        <p>I go through your onboarding or one core flow, find where people get stuck, and give you a prioritized list of fixes.</p>
+        <p class="price">From $2,500</p>
+      </div>
+      <div class="card">
+        <div class="tag">4 weeks</div>
+        <h3>Flow redesign</h3>
+        <p>We pick one key flow. I redesign it and hand over a working prototype you can test with users and build from.</p>
+        <p class="price">From $8,000</p>
+      </div>
+      <div class="card">
+        <div class="tag">Monthly</div>
+        <h3>Ongoing design</h3>
+        <p>Part-time senior design help for teams without a full-time designer, from product flows to design systems.</p>
+        <p class="price">Priced by scope</p>
+      </div>
+    </div>
+    <div class="hire-cta">
+      <a class="btn" href="mailto:johnkim92@gmail.com?subject=Freelance%20project">Email me about a project</a>
+      <p>Tell me what you're building and where users get stuck.</p>
     </div>
   </div>
 </section>
