@@ -48,7 +48,8 @@ a.piece:hover{transform:translateY(-3px);box-shadow:0 14px 34px -18px rgb(0 0 0/
 .piece .who{font-size:13px;font-weight:600;color:var(--accent-ink);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
 .soon{font-weight:500;color:var(--muted)}
 .wide{grid-column:1/-1}
-@media(min-width:900px){.wide{display:grid;grid-template-columns:1.4fr 1fr;align-items:center}.wide .art{aspect-ratio:auto;height:100%}}
+.piece .txt h3{font-size:clamp(21px,2vw,24px);line-height:1.2}
+@media(min-width:900px){.wide{display:grid;grid-template-columns:1fr 1.4fr;align-items:center}.wide .art{aspect-ratio:auto;height:100%;order:2}.wide .txt{padding:32px 36px}.wide .txt h3{font-size:clamp(26px,2.4vw,32px);line-height:1.15}.wide .txt p{font-size:16.5px;margin-top:12px}}
 .a-green{background:var(--sage)}
 .a-sage{background:var(--sage);color:var(--ink)}
 .a-henry{background:#e9ebf0;color:#1c1d22}
