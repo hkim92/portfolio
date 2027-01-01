@@ -94,3 +94,14 @@ figure.shot{position:relative}
 .top a{white-space:nowrap}
 .show-sm{display:none}
 @media(max-width:560px){.top nav{gap:14px;font-size:14px}.top .wrap{gap:10px}.hide-sm{display:none}.show-sm{display:inline}.top nav a[href="#about"]{display:none}}
+/* expandable screenshots */
+img.zoomable{cursor:zoom-in}
+img.zoomable:focus-visible{outline:3px solid var(--accent-ink);outline-offset:3px}
+dialog.zoom{border:0;padding:0;background:transparent;width:min(1400px,96vw);max-width:96vw;max-height:94vh}
+dialog.zoom::backdrop{background:rgb(15 15 20/.85)}
+.zoom .zbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;background:#fff;border-radius:12px 12px 0 0;font-size:14px;color:var(--muted)}
+.zoom .zcap{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zoom .zbar div{display:flex;gap:6px;flex:none}
+.zoom button{min-width:44px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:16px;cursor:pointer;color:var(--ink)}
+.zoom .zimg{background:#fff;border-radius:0 0 12px 12px;max-height:calc(94vh - 60px);overflow:auto;display:grid;place-items:center;padding:12px}
+.zoom .zimg img{max-width:100%;height:auto;border-radius:6px}
