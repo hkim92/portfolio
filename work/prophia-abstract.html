@@ -4,10 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prophia Abstract, a case study</title>
-<meta name="claude:search" content="A short product design case study about an AI tool that turns uploaded commercial leases into structured summaries in minutes. Readers scroll through the problem, research, phased launch, what shipped and early results, beside an illustrated upload-to-summary flow. Deep green and off-white.">
+<meta name="claude:search" content="A product design case study about Prophia Abstract, a self-serve AI tool that turns uploaded commercial leases into structured summaries in minutes. Readers follow research, the feature inventory, early iterations from a free alpha, how the design was refined with data science, the live product screens and early results. Off-white with indigo accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap">
 <link rel="stylesheet" href="../styles.css">
+<style>
+.more{display:inline-block;margin-top:24px;color:var(--accent-ink);font-weight:600}
+.comp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.comp span{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.comp-h{font-size:13px;font-weight:600;color:var(--ink);margin-top:16px}
+.gal{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.gal .full{grid-column:1/-1}
+.gal .tall .pic{max-height:720px;overflow:hidden;border-radius:8px;position:relative}
+.gal .tall .pic::after{content:"";position:absolute;inset:auto 0 0;height:80px;background:linear-gradient(transparent,var(--card))}
+.gal h3{font-size:17px}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));counter-reset:s}
+.steps .card::before{counter-increment:s;content:"Phase " counter(s);display:block;font-size:13px;font-weight:600;color:var(--accent-ink);margin-bottom:6px}
+.results{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:36px}
+.results b{display:block;font:700 clamp(40px,5vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--accent)}
+.results span{display:block;margin-top:10px;color:var(--muted);font-size:15.5px}
+</style>
 </head>
 <body>
 
@@ -18,141 +34,171 @@
   </div>
 </header>
 
-<style>
-.cs-hero{padding:clamp(56px,8vw,104px) 0}
-.cs-hero .wrap{display:grid;gap:44px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
-@media(max-width:900px){.cs-hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.snap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin-top:32px;font-size:15px;color:var(--muted)}
-.snap b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
-.live{display:inline-block;margin-top:28px;color:var(--accent);font-weight:600}
-/* illustration: lease in, abstract out */
-.ill{display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,1.3fr);gap:14px;align-items:center}
-.doc{background:#f7f5ef;border-radius:10px;padding:16px;aspect-ratio:3/4;box-shadow:0 18px 40px -20px rgb(0 0 0/.35);position:relative}
-.doc i{display:block;height:6px;border-radius:3px;background:#d6d2c6;margin-bottom:8px}
-.doc i:nth-child(3n){width:70%}.doc i:nth-child(4n){width:85%}
-.doc i.hl{background:#c7c3ff}
-.doc b{position:absolute;bottom:12px;left:16px;font-size:12px;color:#5b5b66;font-weight:600}
-.arrow{color:var(--accent);font-size:28px}
-.sum{background:#fff;color:#17171c;border-radius:12px;padding:16px;box-shadow:0 18px 40px -20px rgb(0 0 0/.35);font-size:13px}
-.sum h4{margin:0 0 10px;font-size:14px;display:flex;justify-content:space-between}
-.sum h4 span{font-weight:600;font-size:11px;background:#e3f3e8;color:#1f5135;padding:2px 8px;border-radius:99px}
-.sum div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:7px 0;border-top:1px solid #ecebe4}
-.sum div em{font-style:normal;color:#5b5b66}
-.sum div s{text-decoration:none;font-size:11px;color:#4338ca;background:#ecebff;padding:1px 6px;border-radius:5px;align-self:center}
-.ill-note{grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:4px}
-@media(max-width:520px){.ill{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}.doc{aspect-ratio:auto;height:180px}}
-</style>
 <section class="cs-hero dark">
   <div class="wrap">
-    <div>
-      <p class="kicker">Prophia · Product design case study</p>
-      <h1>Lease abstraction in minutes, not days</h1>
-      <p class="lede">Prophia Abstract is a self-serve AI tool: upload a commercial lease and get a structured summary of its key terms in minutes. It brought Prophia's enterprise lease intelligence to smaller investors for the first time.</p>
-      <div class="snap">
-        <div><b>Role</b>Sole designer, owning design and product from 0 to 1</div>
-        <div><b>Timeline</b>3 months</div>
-        <div><b>Team</b>3 engineers, 3 data scientists</div>
-        <div><b>Platform</b>Web, B2C</div>
-      </div>
-      <a class="live" href="https://johnhyunkim.com/work/prophia-abstract-ai-abstraction-tool-yn5za">Read the detailed portfolio piece →</a>
+    <p class="kicker">Prophia · Product design case study</p>
+    <h1>Lease abstraction in minutes, not days</h1>
+    <p class="lede">Prophia Abstract is a new B2C tool: upload a commercial lease and get an AI-generated summary of its key terms within minutes, where doing it by hand takes hours or days. We saw a chance to bring Prophia's enterprise tools to smaller investors and give them faster, clearer lease data, saving them time and money.</p>
+    <div class="snap">
+      <div><b>Role</b>Senior product designer, the only designer. I ran the whole design and product lifecycle from 0 to 1.</div>
+      <div><b>Timeline</b>3 months</div>
+      <div><b>Team</b>3 engineers, 3 data scientists</div>
+      <div><b>Platform</b>Web, B2C</div>
     </div>
-    <div class="ill" aria-label="Illustration: a lease document turns into an abstract summary with page references">
-      <div class="doc"><i></i><i></i><i class="hl"></i><i></i><i></i><i></i><i class="hl"></i><i></i><i></i><i></i><i></i><i class="hl"></i><i></i><b>Lease_Suite400.pdf</b></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="sum">
-        <h4>Abstract summary <span>Completed</span></h4>
-        <div><em>Tenant</em><s>p. 1</s></div>
-        <div><em>Commencement date</em><s>p. 2</s></div>
-        <div><em>Base rent schedule</em><s>p. 4</s></div>
-        <div><em>Renewal options</em><s>p. 11</s></div>
-        <div><em>Termination rights</em><s>p. 14</s></div>
-        <div><em>+ 35 more terms</em><s>Export</s></div>
-      </div>
-      <p class="ill-note">Illustration of the flow, not a product screenshot.</p>
-    </div>
+    <div class="hero-shot"><span class="vtag v-final">Live · upload and abstract</span><img src="../img/pa-ready.webp" alt="Upload and Abstract page with single-document and multi-document uploaders, abstract groups, a Configure Abstract button and a table of abstracts with processing status"></div>
   </div>
 </section>
 
-<style>
-.two{display:grid;gap:40px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-.two p+p{margin-top:14px}
-.two p{color:var(--muted)}
-.comp{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.comp span{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
-</style>
 <section class="band">
   <div class="wrap stack-gap">
-    <div class="two">
+    <div class="split">
       <div>
         <p class="kicker">The problem</p>
         <h2>Leases are long. Answers shouldn't be.</h2>
-      </div>
-      <div>
-        <p>Pulling rent schedules, dates and options out of a commercial lease takes hours, sometimes days, per document. Prophia's enterprise product already did this with AI, but it was built and priced for large portfolios.</p>
-        <p>The opportunity was a lighter, self-serve version that a smaller investor could pick up, pay for and get value from in a single session.</p>
-      </div>
-    </div>
-    <div class="two">
-      <div>
-        <p class="kicker">Research</p>
-        <h3>Know the field, then test with real users</h3>
-        <p style="margin-top:10px">I mapped the competitive landscape across lease-specific tools and general document parsers, then ran moderated prototype tests and surveys, and watched real sessions in PostHog. Prospective users and existing Prophia customers joined as beta users and design partners.</p>
+        <p class="lede">Pulling rent schedules, dates and options out of a commercial lease takes hours per document. Prophia's enterprise product already did this with AI, but it was built and priced for large portfolios. Smaller investors needed something they could pick up, pay for and get value from in one sitting.</p>
       </div>
       <div class="card">
-        <div class="tag">Competitive scan</div>
-        <h3>10 products across two categories</h3>
-        <div class="comp"><span>LeaseAI</span><span>Predio</span><span>AbstractCRE</span><span>Bryckel</span><span>Kolena</span><span>Prismera</span><span>JLL</span><span>Handl</span><span>Docparser</span><span>Contract IO</span></div>
+        <div class="tag">Design lifecycle, 0 to 1</div>
+        <h3>What I owned</h3>
+        <ul class="bul">
+          <li>User research and testing with design partners</li>
+          <li>Wireframes, user flows and prototypes in v0 and Lovable</li>
+          <li>A new design system made for consumers</li>
+          <li>Roadmap, requirements, dev kickoffs and handoff</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="card">
+        <div class="tag">Research and discovery</div>
+        <h3>Competitive analysis</h3>
+        <p>I looked at products in the same space and at general document tools that solve a similar problem.</p>
+        <p class="comp-h">Lease and CRE specific</p>
+        <div class="comp"><span>RE Back Office / LeaseAI</span><span>Predio</span><span>AbstractCRE</span><span>Bryckel</span><span>Kolena</span><span>Prismera</span><span>JLL</span></div>
+        <p class="comp-h">Horizontal competitors</p>
+        <div class="comp"><span>Handl</span><span>Docparser</span><span>Contract IO</span></div>
+      </div>
+      <div class="card">
+        <div class="tag">User research</div>
+        <h3>Beta users as design partners</h3>
+        <p>We recruited prospective users and existing customers of Prophia's core product as beta users and design partners. As a team of one, I used v0 and Lovable to build quick prototypes and show ideas to users and stakeholders.</p>
+        <ul class="bul">
+          <li>Moderated tests with prototypes and designs</li>
+          <li>Surveys for feedback and comments</li>
+          <li>PostHog to see where users got stuck, how they moved through the product and any notable interactions</li>
+        </ul>
+        <a class="more" href="https://v0-image-analysis-1lxn22.vercel.app/">See an example prototype ↗</a>
       </div>
     </div>
   </div>
 </section>
 
-<style>
-.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));counter-reset:s}
-.steps .card{position:relative}
-.steps .card::before{counter-increment:s;content:"Phase " counter(s);display:block;font-size:13px;font-weight:600;color:var(--accent-ink);margin-bottom:6px}
-.feat{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
-.feat ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
-.feat li+li{margin-top:5px}
-</style>
 <section class="band sage">
   <div class="wrap stack-gap">
     <div style="max-width:760px">
-      <p class="kicker">Approach</p>
+      <p class="kicker">Scope</p>
+      <h2>The full feature inventory</h2>
+      <p class="lede">Everything a self-serve product needs, from signing up to paying, around the core job: turning leases into an abstract you can trust.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="tag">Registration and login</div><ul class="bul"><li>OAuth with Google, Microsoft and Okta</li><li>Manual account creation</li><li>Verify and reset password, password rules</li></ul></div>
+      <div class="card"><div class="tag">Global navigation</div><ul class="bul"><li>Side navigation</li><li>Landing page</li><li>Account settings</li><li>Support</li></ul></div>
+      <div class="card"><div class="tag">Landing page</div><ul class="bul"><li>Single-document upload and abstraction</li><li>Multi-document upload and abstraction</li><li>Table of abstracts with in progress, completed and failed states</li></ul></div>
+      <div class="card"><div class="tag">Lease abstract summary</div><ul class="bul"><li>40+ terms, organized into columns and sections</li><li>Choose which terms to look for in each abstract</li><li>Document viewer with page references</li><li>Multi-document abstracts: Gemini tracks the order of the lease documents and pulls the right value for each term, with AI-tracked change history and history for each term</li><li>Edit, delete or reset values and references; download and export</li></ul></div>
+      <div class="card"><div class="tag">Stripe payments</div><ul class="bul"><li>Pay per abstract</li><li>Payment history</li></ul></div>
+      <div class="card"><div class="tag">Account settings</div><ul class="bul"><li>Change password, delete account, add an OAuth provider</li><li>Payment history</li><li>Promo codes</li></ul></div>
+    </div>
+    <div class="card" style="max-width:760px"><div class="tag">Design system</div><h3>Friendlier than the enterprise product</h3><p>I created a design system for consumers, with friendlier, more approachable components than Prophia's enterprise tools.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap stack-gap">
+    <div style="max-width:760px">
+      <p class="kicker">Initial iterations</p>
+      <h2>Simple flows and early alignment</h2>
+      <ul class="bul" style="font-size:17px">
+        <li>Built clear, intuitive flows before diving into UI</li>
+        <li>Used low-fidelity wireframes to get early buy-in from stakeholders</li>
+        <li>Iterated quickly on feedback from real users</li>
+      </ul>
+    </div>
+    <div class="gal">
+      <figure class="shot full"><span class="vtag v-early">Alpha · free Excel export</span><img src="../img/pa-v0-alpha.webp" alt="Alpha upload page: enter email and job title, select a lease PDF and click Abstract Document to get an Excel abstract by email"><figcaption><h3>The free alpha</h3><p>Enter an email and job title, upload one lease and get an Excel abstract by email a few minutes later.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-early">Early · login</span><img src="../img/pa-v1-login.webp" alt="Early login page with a value panel on the left and email, Google and Microsoft sign-in on the right"><figcaption><h3>Login</h3><p>Three steps explaining the product beside email, Google and Microsoft sign-in.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-early">Early · landing page</span><img src="../img/pa-v1-landing.webp" alt="Early landing page with a single document uploader above a table of all abstracts"><figcaption><h3>Landing page</h3><p>One uploader above a table of every abstract.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-early">Early · uploading</span><img src="../img/pa-v1-uploading.webp" alt="Uploader listing lease files in progress with a disabled Create Abstracts button and a 10 documents uploading tooltip"><figcaption><h3>Documents uploading</h3><p>Each file shows its upload progress, and Create Abstracts waits until they're done.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-early">Early · account settings</span><img src="../img/pa-v1-account.webp" alt="Early account settings with profile, Google connection, plan and pricing, billing and delete account"><figcaption><h3>Account settings</h3><p>Profile, connected sign-in, plan, billing and delete account in one place.</p></figcaption></figure>
+      <figure class="shot tall"><span class="vtag v-early">Early · abstract summary</span><div class="pic"><img src="../img/pa-v1-summary.webp" alt="Early abstract summary with transaction details, building details, commercial terms including a base rent schedule, and rights and options, each term with its page number"></div><figcaption><h3>Abstract summary</h3><p>Terms grouped into sections, each with the page it came from.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-early">Early · transaction history</span><img src="../img/pa-v1-transactions.webp" alt="Transaction history table with dates, descriptions, number of abstracts, transaction IDs, cost and paid, pending or refund status"><figcaption><h3>Transaction history</h3><p>Every purchase and refund with its status and receipt.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band sage">
+  <div class="wrap stack-gap">
+    <div style="max-width:760px">
+      <p class="kicker">Refining the design</p>
       <h2>Ship small, learn fast, then expand</h2>
-      <p class="lede">I started with flows before UI and used low-fidelity wireframes to get stakeholders aligned early. Prototypes built in v0 and Lovable let us put real interactions in front of users within days.</p>
+      <p class="lede">We launched in stages so we could learn from real users early, then used everything data science was capturing to make the abstract richer.</p>
     </div>
     <div class="steps">
-      <div class="card"><h3>Free alpha</h3><p>An Excel export of the abstract summary, offered free to build reach and see what people actually used.</p></div>
-      <div class="card"><h3>Single-document abstract</h3><p>The core flow on one lease at a time, to gather focused feedback on the summary itself.</p></div>
-      <div class="card"><h3>Full product</h3><p>Multi-document abstraction, editing, references and payments, built with the data science team's full data set.</p></div>
+      <div class="card"><h3>Free alpha</h3><p>An Excel export of the lease abstract summary, offered free for market research and reach.</p></div>
+      <div class="card"><h3>Single-document abstract</h3><p>Soon after, a single-document version to get users in the door and get early feedback on the summary itself.</p></div>
+      <div class="card"><h3>Built with data science</h3><p>I worked closely with the data science team to use all the data they held and processed: document change history, history for each term, term configuration, and references for every current and past value.</p></div>
     </div>
-    <div>
-      <h3 style="font-size:24px;margin-bottom:16px">What shipped</h3>
-      <div class="feat">
-        <div class="card"><div class="tag">Abstract summary</div><h3>40+ lease terms</h3><ul><li>Choose which terms to abstract</li><li>Document viewer with page references</li><li>Multi-document abstraction that tracks amendment order</li><li>Edit or reset any value; export</li></ul></div>
-        <div class="card"><div class="tag">Getting started</div><h3>Upload to answer</h3><ul><li>Single and multi-document upload</li><li>Abstraction table with clear in-progress, completed and failed states</li><li>Sign-in with Google, Microsoft or Okta</li></ul></div>
-        <div class="card"><div class="tag">Self-serve business</div><h3>Pay and go</h3><ul><li>Stripe payments and history</li><li>Promo codes</li><li>A new B2C design system: friendlier, more approachable components than the enterprise product</li></ul></div>
+    <div class="prog">
+      <div class="ver">
+        <div class="pic"><img src="../img/pa-v1-landing.webp" alt="Early landing page with a single uploader"></div>
+        <div><span class="vl v-before">Before · one uploader</span><h3>One lease, one abstract</h3><p>The first app took one document at a time.</p></div>
+      </div>
+      <div class="ver flip">
+        <div class="pic"><img src="../img/pa-blank.webp" alt="Live Upload and Abstract page with side-by-side single-document and multi-document uploaders"></div>
+        <div><span class="vl v-final">After · single and multi-document</span><h3>Group a lease with its amendments</h3><p>Single documents still get their own abstract, and a group of documents becomes one combined abstract.</p><div class="why"><b>Why it changed</b>A lease often comes with amendments. Data science could track the order of the documents, so the abstract could show the current value of each term.</div></div>
+      </div>
+      <div class="ver">
+        <div class="pic"><img src="../img/pa-v1-summary.webp" alt="Early read-only abstract summary with page numbers"></div>
+        <div><span class="vl v-before">Before · read-only summary</span><h3>Values with page numbers</h3><p>Each term showed its value and the page it came from.</p></div>
+      </div>
+      <div class="ver flip">
+        <div class="pic"><img src="../img/pa-multidoc.webp" alt="Live multi-document abstract with the source document for each term, edited values, inline editing and a term history panel"></div>
+        <div><span class="vl v-final">After · editable multi-document abstract</span><h3>See where every value came from</h3><p>Each term names its source document and page, values can be edited or reset, and a history shows how a term changed across amendments.</p><div class="why"><b>Why it changed</b>Data science already held change history and references for every value, so we put them in front of users.</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<style>
-.results{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:36px}
-.results b{display:block;font:700 clamp(40px,5vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--accent)}
-.results span{display:block;margin-top:10px;color:var(--muted);font-size:15.5px}
-</style>
+<section class="band">
+  <div class="wrap stack-gap">
+    <div style="max-width:760px">
+      <p class="kicker">Current version</p>
+      <h2>What's live</h2>
+    </div>
+    <div class="gal">
+      <figure class="shot"><span class="vtag v-final">Live · login</span><img src="../img/pa-login.webp" alt="Live login page: Instant Abstraction Starts Here, with email, Google and Microsoft sign-in"><figcaption><h3>Login or sign up</h3><p>One simple entry point for email, Google and Microsoft.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-final">Live · extra details</span><img src="../img/pa-oauth.webp" alt="Just a few more details form after Google sign-in with name, job function, how you heard about us and a promo code"><figcaption><h3>A few more details</h3><p>After OAuth sign-in, a short form with an optional promo code.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-final">Live · blank state</span><img src="../img/pa-blank.webp" alt="Upload and Abstract page with single-document and multi-document uploaders"><figcaption><h3>Upload and abstract</h3><p>Single-document and multi-document uploads side by side.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-final">Live · configure</span><img src="../img/pa-config.webp" alt="Configure Your Abstract dialog with checkboxes for transaction details, building details, commercial terms, and rights and options"><figcaption><h3>Configure the abstract</h3><p>Pick which terms to pull, by section or one at a time.</p></figcaption></figure>
+      <figure class="shot tall full"><span class="vtag v-final">Live · edit multi-document abstract</span><div class="pic"><img src="../img/pa-multidoc.webp" alt="Multi-document abstract for a property with source references for each term, an inline edit, edited labels and a term history panel"></div><figcaption><h3>Edit a multi-document abstract</h3><p>Source document and page for every value, inline editing, and the history of each term across amendments.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-final">Live · document viewer</span><img src="../img/pa-docviewer.webp" alt="Abstract beside a document viewer with bookmarks and highlights showing where each term appears in the lease"><figcaption><h3>Document viewer</h3><p>Bookmarks and highlights show where each term sits in the lease.</p></figcaption></figure>
+      <figure class="shot"><span class="vtag v-final">Spec · term history</span><img src="../img/pa-history.webp" alt="Interaction and component spec for page references and term history, with annotations"><figcaption><h3>History interactions</h3><p>The spec for page references and term history: what shows as current, what counts as history, and how long histories collapse.</p></figcaption></figure>
+      <figure class="shot full"><span class="vtag v-final">Live · settings and promo codes</span><img src="../img/pa-settings.webp" alt="Account settings with a promo code field, beside the promo code states: invalid, already used, applied and over the limit"><figcaption><h3>Settings and promo codes</h3><p>Account settings, with every promo code state designed: invalid, already used, applied and over the free-abstract limit.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="band dark">
   <div class="wrap">
     <p class="kicker">Results</p>
-    <h2>Growth from word of mouth</h2>
+    <h2>Strong early traction</h2>
     <div class="results">
       <div><b>5,000+</b><span>documents abstracted in the first month</span></div>
-      <div><b>50%</b><span>week-over-week user growth, about a month after launch</span></div>
-      <div><b>Organic</b><span>adoption spreading through referrals, with design partners steering what shipped next</span></div>
+      <div><b>50%</b><span>week-over-week user growth since launch, about a month in</span></div>
+      <div><b>Organic</b><span>adoption growing by word of mouth, with design partner feedback deciding what we ship next</span></div>
     </div>
+    <p class="lede">The product keeps evolving, but the early signs were clear: it solved a real pain point, and fast.</p>
+    <a class="more" href="https://johnhyunkim.com/work/prophia-abstract-ai-abstraction-tool-yn5za">Read the original write-up ↗</a>
   </div>
 </section>
 
